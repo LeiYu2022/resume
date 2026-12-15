@@ -728,21 +728,53 @@ footer{
   .topnav{ padding:16px 24px; }
   .topnav .links{ display:none; }
   .hero{ padding:130px 24px 110px; }
+  .hero h1{ font-size:clamp(72px,22vw,120px); }
   .wrap, .manifesto{ padding-left:24px; padding-right:24px; }
+  .manifesto{ padding-top:14vh; padding-bottom:14vh; }
   .profile-grid{ grid-template-columns:1fr; }
   .skill-cards{ grid-template-columns:1fr; }
-  .cert-wall{ grid-template-columns:1fr 1fr; }
+  .cert-wall{ grid-template-columns:1fr 1fr; gap:0 20px; }
   .tl-line{ left:6px; }
   .job{ grid-template-columns:1fr; gap:16px; padding-left:30px; }
   .job .node{ left:2px; }
   .job-side{ text-align:left; }
   .works-scroll{ height:auto; }
   .works-sticky{ position:static; height:auto; padding:12vh 0; }
+  .works-head{ padding:0 24px 32px; }
   .works-track{
-    flex-direction:column; transform:none !important;
+    flex-direction:column;
+    gap:44px;
+    padding:0 24px;
+    transform:none !important;
   }
-  .work{ flex:1 1 auto; }
+  .work{ flex:1 1 auto; width:100%; }
+
+  /* ===== 关键修复：手机端图片不要裁切 ===== */
+  .ph{
+    height:auto !important;
+    aspect-ratio:16 / 10;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(155deg, #121728, #1a2138);
+  }
+  .ph img{
+    width:100% !important;
+    height:100% !important;
+    object-fit:contain !important;
+    padding:10px;
+  }
+  .work .cap{ margin-top:14px; }
+  .work .cap .t{ font-size:16px; }
+  .work .cap .s{ font-size:11px; }
+  /* ================================ */
+
+  .sec-head{ margin-bottom:42px; gap:16px; }
+  .sec-head .no{ font-size:32px; }
+  .sec-head h2{ font-size:24px; letter-spacing:.18em; }
   .sec-head .en{ display:none; }
+  .cta{ padding:12vh 24px; }
+  .cta h2{ font-size:clamp(32px,10vw,56px); }
+  .contact-row{ gap:12px; }
+  .contact-row a, .contact-row span{ padding:11px 20px; font-size:13px; }
 }
 
 /* ---------- 无障碍：减少动效 ---------- */
