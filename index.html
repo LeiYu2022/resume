@@ -28,7 +28,27 @@
 /* ============================================================
    ↑↑↑ 配色区结束 ↑↑↑
    ============================================================ */
-
+   
+/* ============================================================
+   ↓↓↓ 中文字体兜底（Google Fonts 加载失败时自动替换） ↓↓↓
+   ============================================================ */
+body{
+  font-family:'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', sans-serif;
+}
+h1, h2, h3, .sec-head h2, .job-main .co, .sk-card h3, .cname,
+.school, .cta h2, .manifesto p, .self-quote p, .work .cap .t{
+  font-family:'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', '宋体', serif;
+}
+.cover .kicker, .hero .tag, .hero .en, .sec-head .en, .sec-head .no,
+.job-side .date, .edu .date, .cert .cno, .sk-card .en2, .sk-card .idx,
+.tools span b, .cta .small, .cta .en, .qr-label, .works-hint, .contact-row .lab,
+.p-row .k, .pageno, .cert-sum, .cert-sum b, .ph .hint, .ph .ghost, .work .cap .s{
+  font-family:'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+}
+/* ============================================================
+   ↑↑↑ 中文字体兜底结束 ↑↑↑
+   ============================================================ */
+   
 *{ margin:0; padding:0; box-sizing:border-box; }
 html{ scroll-behavior:smooth; }
 
