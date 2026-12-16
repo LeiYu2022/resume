@@ -15,20 +15,20 @@
    ↓↓↓ 配色区：想调色调这里 ↓↓↓
    ============================================================ */
 :root{
-  --ink:      #0b0e18;   /* 页面底色·深墨 */
-  --ink-2:    #121728;   /* 次层面板 */
-  --cream:    #f2ede4;   /* 主文字·暖米白 */
-  --muted:    #a49a8a;   /* 次级文字 */
-  --faint:    #6b655c;   /* 弱文字 */
-  --gold:     #d8a955;   /* 点缀·金铜 */
-  --gold-2:   #e9c98c;   /* 亮金 */
-  --peri:     #93a6d8;   /* 辅助·雾蓝 */
-  --ease:     cubic-bezier(.22,.75,.25,1);   /* 全局缓动 */
+  --ink:      #0b0e18;
+  --ink-2:    #121728;
+  --cream:    #f2ede4;
+  --muted:    #a49a8a;
+  --faint:    #6b655c;
+  --gold:     #d8a955;
+  --gold-2:   #e9c98c;
+  --peri:     #93a6d8;
+  --ease:     cubic-bezier(.22,.75,.25,1);
 }
 /* ============================================================
    ↑↑↑ 配色区结束 ↑↑↑
    ============================================================ */
-   
+
 /* ============================================================
    ↓↓↓ 中文字体兜底（Google Fonts 加载失败时自动替换） ↓↓↓
    ============================================================ */
@@ -42,20 +42,19 @@ h1, h2, h3, .sec-head h2, .job-main .co, .sk-card h3, .cname,
 .cover .kicker, .hero .tag, .hero .en, .sec-head .en, .sec-head .no,
 .job-side .date, .edu .date, .cert .cno, .sk-card .en2, .sk-card .idx,
 .tools span b, .cta .small, .cta .en, .qr-label, .works-hint, .contact-row .lab,
-.p-row .k, .pageno, .cert-sum, .cert-sum b, .ph .hint, .ph .ghost, .work .cap .s{
+.p-row .k, .cert-sum, .cert-sum b, .ph .hint, .ph .ghost, .work .cap .s{
   font-family:'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
 }
 /* ============================================================
    ↑↑↑ 中文字体兜底结束 ↑↑↑
    ============================================================ */
-   
+
 *{ margin:0; padding:0; box-sizing:border-box; }
 html{ scroll-behavior:smooth; }
 
 body{
   background:var(--ink);
   color:var(--cream);
-  font-family:'Noto Sans SC', sans-serif;
   line-height:1.9;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
@@ -86,9 +85,7 @@ body{
   letter-spacing:.34em; font-size:15px; color:var(--cream);
   text-decoration:none;
 }
-.topnav .brand i{
-  color:var(--gold); font-style:normal;
-}
+.topnav .brand i{ color:var(--gold); font-style:normal; }
 .topnav .links{ margin-left:auto; display:flex; gap:30px; }
 .topnav .links a{
   position:relative;
@@ -119,7 +116,7 @@ body{
 }
 .orb-b{
   width:52vw; height:52vw; top:10vh; right:-16vw;
-  background:radial-gradient(circle, rgba(147,166,216,.12), transparent 65%);
+  background:radial-gradient(circle, rgba(147,166,212,.12), transparent 65%);
   animation:drift-b 32s ease-in-out infinite alternate;
 }
 .orb-c{
@@ -156,7 +153,6 @@ body{
 [data-reveal="zoom"]{ transform:scale(.92); }
 [data-reveal].in{ opacity:1; transform:none; }
 
-/* 大字标题逐行裁切显现 */
 .line-mask{ overflow:hidden; display:block; }
 .line-mask > span{
   display:block;
@@ -228,7 +224,6 @@ section{ position:relative; z-index:2; }
   letter-spacing:.26em; color:var(--gold); font-size:14px;
 }
 
-/* 滚动提示 */
 .scroll-cue{
   position:absolute; left:8vw; bottom:52px;
   display:flex; align-items:center; gap:16px;
@@ -267,9 +262,7 @@ section{ position:relative; z-index:2; }
   font-size:clamp(30px, 4.6vw, 58px);
   line-height:1.72; letter-spacing:.10em;
 }
-.manifesto p em{
-  font-style:normal; color:var(--gold);
-}
+.manifesto p em{ font-style:normal; color:var(--gold); }
 .manifesto .sub{
   margin-top:46px;
   font-family:'Cormorant Garamond', serif; font-style:italic;
@@ -301,7 +294,7 @@ section{ position:relative; z-index:2; }
 }
 
 /* ============================================================
-   ↓↓↓ 01 基本资料：悬浮面板 + 交错显现 ↓↓↓
+   ↓↓↓ 01 基本资料 ↓↓↓
    ============================================================ */
 .profile-grid{
   display:grid; grid-template-columns:repeat(2,1fr);
@@ -313,10 +306,7 @@ section{ position:relative; z-index:2; }
   border-bottom:1px solid rgba(242,237,228,.10);
   transition:background .45s var(--ease), padding-left .45s var(--ease);
 }
-.p-row:hover{
-  background:rgba(216,169,85,.05);
-  padding-left:16px;
-}
+.p-row:hover{ background:rgba(216,169,85,.05); padding-left:16px; }
 .p-row .k{
   flex:0 0 92px;
   font-family:'Cormorant Garamond', serif;
@@ -327,9 +317,7 @@ section{ position:relative; z-index:2; }
   font-family:'Noto Sans SC',sans-serif; font-weight:200;
   letter-spacing:.28em; color:var(--faint); font-size:10.5px;
 }
-.p-row .v{
-  font-weight:300; font-size:16.5px; letter-spacing:.10em;
-}
+.p-row .v{ font-weight:300; font-size:16.5px; letter-spacing:.10em; }
 /* ============================================================
    ↑↑↑ 基本资料结束 ↑↑↑
    ============================================================ */
@@ -337,16 +325,12 @@ section{ position:relative; z-index:2; }
 /* ============================================================
    ↓↓↓ 02 教育经历 ↓↓↓
    ============================================================ */
-.edu{
-  display:flex; align-items:baseline; gap:30px; flex-wrap:wrap;
-}
+.edu{ display:flex; align-items:baseline; gap:30px; flex-wrap:wrap; }
 .edu .school{
   font-family:'Noto Serif SC', serif;
   font-size:clamp(26px,3vw,36px); letter-spacing:.14em;
 }
-.edu .major{
-  font-weight:200; letter-spacing:.24em; color:var(--muted); font-size:16px;
-}
+.edu .major{ font-weight:200; letter-spacing:.24em; color:var(--muted); font-size:16px; }
 .edu .date{
   margin-left:auto;
   font-family:'Cormorant Garamond', serif; font-style:italic;
@@ -354,8 +338,7 @@ section{ position:relative; z-index:2; }
 }
 .edu-note{
   margin-top:22px;
-  font-weight:200; font-size:14.5px; letter-spacing:.12em;
-  color:var(--faint);
+  font-weight:200; font-size:14.5px; letter-spacing:.12em; color:var(--faint);
 }
 .edu-note b{ color:var(--muted); font-weight:300; }
 /* ============================================================
@@ -397,7 +380,6 @@ section{ position:relative; z-index:2; }
 .job-side .badge.past{
   border-color:rgba(164,154,138,.3); color:var(--faint);
 }
-/* 时间线节点 */
 .job .node{
   position:absolute; left:182px; top:10px;
   width:9px; height:9px;
@@ -445,9 +427,7 @@ ul.duty li:hover::before{ width:23px; }
 /* ============================================================
    ↓↓↓ 04 专业技能：玻璃卡片 + 扫光 ↓↓↓
    ============================================================ */
-.skill-cards{
-  display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
-}
+.skill-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
 .sk-card{
   position:relative;
   padding:38px 32px 34px;
@@ -487,10 +467,7 @@ ul.duty li:hover::before{ width:23px; }
   font-weight:300; font-size:13.5px; line-height:2.05;
   letter-spacing:.05em; color:rgba(242,237,228,.72); text-align:justify;
 }
-.tools{
-  margin-top:26px;
-  display:flex; flex-wrap:wrap; gap:11px;
-}
+.tools{ margin-top:26px; display:flex; flex-wrap:wrap; gap:11px; }
 .tools span{
   padding:8px 19px;
   border:1px solid rgba(242,237,228,.14); border-radius:100px;
@@ -507,12 +484,9 @@ ul.duty li:hover::before{ width:23px; }
    ============================================================ */
 
 /* ============================================================
-   ↓↓↓ 05 职业证书：数字翻牌墙 ↓↓↓
+   ↓↓↓ 05 职业证书 ↓↓↓
    ============================================================ */
-.cert-wall{
-  display:grid; grid-template-columns:repeat(3,1fr);
-  gap:0 3vw;
-}
+.cert-wall{ display:grid; grid-template-columns:repeat(3,1fr); gap:0 3vw; }
 .cert{
   position:relative;
   padding:30px 4px 28px;
@@ -535,15 +509,11 @@ ul.duty li:hover::before{ width:23px; }
   font-family:'Noto Serif SC', serif; font-weight:300;
   font-size:21px; letter-spacing:.10em;
 }
-.cert .corg{
-  margin-top:4px;
-  font-size:11px; letter-spacing:.36em; color:var(--faint);
-}
+.cert .corg{ margin-top:4px; font-size:11px; letter-spacing:.36em; color:var(--faint); }
 .cert-sum{
   margin-top:56px;
   font-family:'Cormorant Garamond', serif; font-style:italic;
-  font-size:clamp(16px,1.8vw,21px); letter-spacing:.18em;
-  color:var(--faint);
+  font-size:clamp(16px,1.8vw,21px); letter-spacing:.18em; color:var(--faint);
 }
 .cert-sum b{ color:var(--gold); font-weight:400; }
 /* ============================================================
@@ -551,7 +521,7 @@ ul.duty li:hover::before{ width:23px; }
    ============================================================ */
 
 /* ============================================================
-   ↓↓↓ 06 作品展示：粘性横向长廊（苹果官网式） ↓↓↓
+   ↓↓↓ 06 作品展示：粘性横向长廊 ↓↓↓
    ============================================================ */
 .works-scroll{ height:360vh; position:relative; }
 .works-sticky{
@@ -559,18 +529,13 @@ ul.duty li:hover::before{ width:23px; }
   overflow:hidden;
   display:flex; flex-direction:column; justify-content:center;
 }
-.works-head{
-  padding:0 8vw 40px;
-}
+.works-head{ padding:0 8vw 40px; }
 .works-track{
   display:flex; gap:3vw;
   padding:0 8vw;
   will-change:transform;
 }
-.work{
-  flex:0 0 clamp(320px, 42vw, 560px);
-}
-/* ↓↓↓ 图片位：把 .ph 整块换成 <div class="ph"><img src="works/01.jpg" alt=""></div> ↓↓↓ */
+.work{ flex:0 0 clamp(320px, 42vw, 560px); }
 .ph{
   position:relative;
   width:100%;
@@ -606,7 +571,6 @@ ul.duty li:hover::before{ width:23px; }
   letter-spacing:.32em; font-size:12px; color:var(--faint);
   background:linear-gradient(0deg, rgba(11,14,24,.72), transparent);
 }
-/* ↑↑↑ 图片位结束 ↑↑↑ */
 .work .cap{
   margin-top:18px;
   display:flex; align-items:baseline; gap:16px;
@@ -697,7 +661,6 @@ ul.duty li:hover::before{ width:23px; }
   width:74px; height:1px; margin:52px 0;
   background:linear-gradient(90deg, transparent, var(--gold), transparent);
 }
-/* ↓↓↓ 修改区：二维码占位，可换 <img src="qr.png"> ↓↓↓ */
 .qr{
   width:196px; height:196px; position:relative;
   border:1px solid rgba(242,237,228,.16);
@@ -714,7 +677,6 @@ ul.duty li:hover::before{ width:23px; }
   font-family:'Cormorant Garamond', serif; font-style:italic;
   letter-spacing:.28em; color:var(--faint); font-size:12px;
 }
-/* ↑↑↑ 二维码占位结束 ↑↑↑ */
 
 .contact-row{
   margin-top:56px;
@@ -770,32 +732,13 @@ footer{
   .works-scroll{ height:auto; }
   .works-sticky{ position:static; height:auto; padding:12vh 0; }
   .works-head{ padding:0 24px 32px; }
-  .works-track{
-    flex-direction:column;
-    gap:44px;
-    padding:0 24px;
-    transform:none !important;
-  }
+  .works-track{ flex-direction:column; gap:44px; padding:0 24px; transform:none !important; }
   .work{ flex:1 1 auto; width:100%; }
-
-  /* ===== 关键修复：手机端图片不要裁切 ===== */
-  .ph{
-    height:auto !important;
-    aspect-ratio:16 / 10;
-    display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(155deg, #121728, #1a2138);
-  }
-  .ph img{
-    width:100% !important;
-    height:100% !important;
-    object-fit:contain !important;
-    padding:10px;
-  }
+  .ph{ height:auto !important; aspect-ratio:16 / 10; }
+  .ph img{ width:100% !important; height:100% !important; object-fit:contain !important; padding:10px; }
   .work .cap{ margin-top:14px; }
   .work .cap .t{ font-size:16px; }
   .work .cap .s{ font-size:11px; }
-  /* ================================ */
-
   .sec-head{ margin-bottom:42px; gap:16px; }
   .sec-head .no{ font-size:32px; }
   .sec-head h2{ font-size:24px; letter-spacing:.18em; }
@@ -858,14 +801,13 @@ footer{
      ================================================================ -->
 <header class="hero" id="hero">
 
-  <!-- ========== ↓↓↓ 修改区 1：姓名 / 求职意向 / 联系方式 ↓↓↓ -->
+  <!-- ========== ↓↓↓ 修改区 1：姓名 / 求职意向 / 联系方式 ↓↓↓ ========== -->
   <div class="tag">
     <span class="dash"></span>
     个人简历 · PERSONAL RÉSUMÉ
   </div>
 
   <h1 aria-label="雷雨">
-    <!-- 每个字一个 span，动画延迟用 style 调 -->
     <span class="char" style="animation-delay:.35s">雷</span><span class="char gold" style="animation-delay:.52s">雨</span>
   </h1>
 
@@ -876,7 +818,7 @@ footer{
     <div class="item"><span class="lab">TEL</span>166-9229-7198</div>
     <div class="item"><span class="lab">MAIL</span>ly987107661@163.com</div>
     <div class="item"><span class="lab">CITY</span>北京</div>
-    <div class="item"><span class="lab">STATUS</span>在职 · 可随时到岗</div>
+    <div class="item"><span class="lab">STATUS</span>在职 · 一个月内到岗</div>
   </div>
   <!-- ========== ↑↑↑ 修改区 1 结束 ↑↑↑ ========== -->
 
@@ -891,9 +833,9 @@ footer{
      宣言（大字滚动显现）
      ================================================================ -->
 <section class="manifesto">
-  <!-- ========== ↓↓↓ 修改区 2：开场宣言（可改成你自己的话） ↓↓↓ -->
+  <!-- ========== ↓↓↓ 修改区 2：开场宣言 ↓↓↓ ========== -->
   <p data-reveal>
-    <span class="line-mask"><span>六年间，从<em>广告视觉</em>走到</span></span>
+    <span class="line-mask"><span>七年间，从<em>广告视觉</em>走到</span></span>
     <span class="line-mask"><span style="--d:.12s"><em>技术美术</em>——</span></span>
     <span class="line-mask"><span style="--d:.24s">用模型、材质与实时渲染，</span></span>
     <span class="line-mask"><span style="--d:.36s">把想法变成<em>看得见</em>的世界。</span></span>
@@ -922,7 +864,7 @@ footer{
     <div class="p-row" data-reveal="left" style="--d:.12s"><div class="k">SEX<span>性别</span></div><div class="v">男</div></div>
     <div class="p-row" data-reveal="right" style="--d:.18s"><div class="k">SCHOOL<span>院校</span></div><div class="v">安阳工学院</div></div>
     <div class="p-row" data-reveal="left" style="--d:.24s"><div class="k">MAJOR<span>专业</span></div><div class="v">动漫设计</div></div>
-    <div class="p-row" data-reveal="right" style="--d:.3s"><div class="k">DEGREE<span>学历</span></div><div class="v">专科 · 全日制</div></div>
+    <div class="p-row" data-reveal="right" style="--d:.3s"><div class="k">DEGREE<span>学历</span></div><div class="v">专科 · 五年制</div></div>
     <div class="p-row" data-reveal="left" style="--d:.36s"><div class="k">TEL<span>电话</span></div><div class="v">166-9229-7198</div></div>
     <div class="p-row" data-reveal="right" style="--d:.42s"><div class="k">MAIL<span>邮箱</span></div><div class="v">ly987107661@163.com</div></div>
   </div>
@@ -966,7 +908,9 @@ footer{
   <div class="timeline" id="timeline">
     <div class="tl-line"><div class="grow" id="tlGrow"></div></div>
 
-    <!-- ========== ↓↓↓ 修改区 5：工作经历（重点核对贝壳那段职责，删掉没做过的） ↓↓↓ ========== -->
+    <!-- ========== ↓↓↓ 修改区 5：工作经历（已按真实工作内容更新） ↓↓↓ ========== -->
+
+    <!-- 贝壳找房 -->
     <div class="job" data-reveal>
       <div class="node"></div>
       <div class="job-side">
@@ -977,14 +921,17 @@ footer{
         <div class="co">中科铭天<span class="to">—</span>贝壳找房<span class="ext">外派</span></div>
         <div class="role">技术美术　TECHNICAL ARTIST</div>
         <ul class="duty">
-          <li>负责三维资产从建模、雕刻、材质到引擎表现的全流程技术把控，在视觉效果与运行性能之间取得平衡。</li>
-          <li>搭建并持续优化资产制作规范（模型精度、UV 拆分、贴图规格、命名规则），显著提升多人协作产出的一致性。</li>
-          <li>使用 Unreal / Unity 完成模型导入、场景搭建、灯光烘焙与实时渲染表现，解决多端展示中的画质与性能问题。</li>
-          <li>与建模、产品、开发多方协作，为美术团队提供工具支持与技术方案，推动项目按期交付。</li>
+          <li><b style="color:var(--gold);font-weight:400;">模型库建设与资产管理</b>：负责家装 BIM 模型库的资产建设，对外部下载及商家提供的源文件进行格式转换、模型优化与效果调整，建立标准化入库流程；商品类模型由零手动建模完成。</li>
+          <li><b style="color:var(--gold);font-weight:400;">建模与绑定</b>：独立完成三维模型建模与骨骼绑定（入职后自主拓展），覆盖硬表面道具、家具灯具、家装构件等品类。</li>
+          <li><b style="color:var(--gold);font-weight:400;">材质与贴图制作</b>：使用 Photoshop 制作铺贴类与材质类贴图，优先采用商家源文件二次加工，无源文件时自主检索素材并改绘适配。</li>
+          <li><b style="color:var(--gold);font-weight:400;">灯光与引擎表现</b>：在公司自研 UE4 软件中完成灯具类模型的灯光布置与效果调试，辅助放样模型的 CAD 轮廓绘制。</li>
+          <li><b style="color:var(--gold);font-weight:400;">技术调研与创新探索</b>：主导 PicoVR 项目原型搭建——UE4 场景搭建、模型导入、手势交互与第一人称户型漫游，打包至 PicoVR 头显实测并在公司技术交流会展示；参与绿幕视频项目，负责场景搭建、绿幕拍摄、素材收集与初剪。</li>
+          <li><b style="color:var(--gold);font-weight:400;">质量管控</b>：负责外包团队产出模型的审核入库工作，制定质量标准并对不合格模型提出修改反馈；主动引入 AI 建模工具（混元 3D、Tripo）辅助项目提效。</li>
         </ul>
       </div>
     </div>
 
+    <!-- 正大庆典广告 -->
     <div class="job" data-reveal>
       <div class="node"></div>
       <div class="job-side">
@@ -995,9 +942,9 @@ footer{
         <div class="co">华睿（正大）庆典广告</div>
         <div class="role">广告设计师　GRAPHIC DESIGNER</div>
         <ul class="duty">
-          <li>负责广告视觉设计与海报制作，按客户提供展架尺寸完成三维模型搭建与效果图渲染，满足客户设计要求。</li>
+          <li>负责广告视觉设计与海报制作，根据客户需求完成物料延展与落地执行。</li>
+          <li>部分项目涉及展架效果图制作，使用三维软件搭建简易模型并渲染出图。</li>
           <li>与客户保持良好沟通，针对反馈意见及时修改完善设计方案，保障物料顺利落地。</li>
-          <li>配合完成公司安排的其它设计相关工作。</li>
         </ul>
       </div>
     </div>
@@ -1027,16 +974,16 @@ footer{
 
     <div class="sk-card" data-reveal="zoom" style="--d:.12s">
       <div class="idx">02</div>
-      <h3>雕刻 · 手绘</h3>
-      <span class="en2">Sculpting / Hand-Paint</span>
-      <p>可依据原画使用 ZBrush 进行模型雕刻与还原；可使用 3ds Max 完成手绘模型制作，配合 BodyPaint 3D 绘制手绘贴图并导入 Unity 还原原画；熟悉 TopoGun 拓扑功能，能规范完成高低模拓扑匹配。</p>
+      <h3>雕刻 · 手绘 · 绑定</h3>
+      <span class="en2">Sculpting / Hand-Paint / Rigging</span>
+      <p>可依据原画使用 ZBrush 进行模型雕刻与还原；可使用 3ds Max 完成手绘模型制作，配合 BodyPaint 3D 绘制手绘贴图并导入 Unity 还原原画；熟悉 TopoGun 拓扑功能，能规范完成高低模拓扑匹配；掌握骨骼绑定基础，可独立完成道具及家具类模型的绑定工作。</p>
     </div>
 
     <div class="sk-card" data-reveal="zoom" style="--d:.24s">
       <div class="idx">03</div>
       <h3>引擎与渲染</h3>
       <span class="en2">Engine / Realtime</span>
-      <p>熟悉 UE4 / Unity 引擎的模型导入、地形设计、灯光烘焙及特效制作；可使用 Marmoset Toolbag 进行模型渲染与动画展示；可使用 Photoshop 完成次世代模型法线整合及 ID 贴图制作。</p>
+      <p>熟悉 UE4 / Unity 引擎的模型导入、场景搭建、灯光烘焙及特效制作；可使用 Marmoset Toolbag 进行模型渲染与动画展示；可使用 Photoshop 完成次世代模型法线整合及 ID 贴图制作；了解 PicoVR 项目开发流程，有 VR 项目原型搭建经验。</p>
     </div>
   </div>
 
@@ -1051,6 +998,8 @@ footer{
     <span><b>UE4 / Unity</b>熟练</span>
     <span><b>Maya</b>基础</span>
     <span><b>Premiere</b>基础</span>
+    <span><b>混元 3D</b>了解</span>
+    <span><b>Tripo</b>了解</span>
   </div>
   <!-- ========== ↑↑↑ 修改区 6 结束 ↑↑↑ ========== -->
 </section>
@@ -1066,7 +1015,7 @@ footer{
     <div class="en">Certifications</div>
   </div>
 
-  <!-- ========== ↓↓↓ 修改区 7：职业证书（名字写错直接改文字） ↓↓↓ ========== -->
+  <!-- ========== ↓↓↓ 修改区 7：职业证书 ↓↓↓ ========== -->
   <div class="cert-wall">
     <div class="cert" data-reveal style="--d:.00s"><div class="cno">No.01</div><div class="cname">数字图像设计师</div><div class="corg">ACAA</div></div>
     <div class="cert" data-reveal style="--d:.07s"><div class="cno">No.02</div><div class="cname">三维模型师</div><div class="corg">ACAA</div></div>
@@ -1098,11 +1047,7 @@ footer{
       </div>
     </div>
 
-    <!-- ========== ↓↓↓ 修改区 8：作品展示（换成你的图片）
-         方法：把 <div class="ph">…</div> 整块替换成
-               <div class="ph"><img src="works/01.jpg" alt=""></div>
-         图片和 html 文件放同一个文件夹即可
-    ========================================================== -->
+    <!-- ========== ↓↓↓ 修改区 8：作品展示 ↓↓↓ ========== -->
     <div class="works-track" id="worksTrack">
       <div class="work">
         <div class="ph"><img src="works/01.png" alt="手绘道具模型 · 古融剑"></div>
@@ -1147,8 +1092,8 @@ footer{
 
   <!-- ========== ↓↓↓ 修改区 9：自我评价 ↓↓↓ ========== -->
   <div class="self-quote" data-reveal>
-    <div class="mark">“</div>
-    <p>对 3D 建模与技术美术方向有着持续的热情，做事认真、踏实、负责，具备较强的抗压能力；诚实守信，有创新精神、探索精神与团队协作精神。持有 <b>ACAA 全套九项数字艺术认证</b>，覆盖建模、雕刻、动画、特效、实时渲染与 VR/AR 全流程；既有广告设计的视觉功底，也有<b>外派至大型互联网公司（贝壳找房）的协作经验</b>，能适应多方团队配合与快节奏迭代。在校期间曾担任毕业设计小组组长，准确传达导师要求并帮助组员共同完成毕业设计与论文写作。</p>
+    <div class="mark">" </div>
+    <p>对 3D 建模与技术美术方向有着持续的热情，做事认真、踏实、负责，具备较强的抗压能力；持有 <b>ACAA 全套九项数字艺术认证</b>，覆盖建模、雕刻、动画、特效、实时渲染与 VR/AR 全流程。在贝壳找房期间从资产管线、建模绑定、材质贴图一路做到 <b>VR 项目原型与 AI 建模探索</b>，既能扎进细节做资产，也能抬头看路试新技术。既有广告设计的视觉功底，也有<b>大型互联网公司的多人协作经验</b>，能适应快节奏迭代。在校期间曾担任毕业设计小组组长，帮助组员共同完成毕业设计与论文写作。</p>
   </div>
   <!-- ========== ↑↑↑ 修改区 9 结束 ↑↑↑ ========== -->
 </section>
@@ -1163,7 +1108,7 @@ footer{
   <h2 data-reveal>期待您的<span class="glow-word">回复</span></h2>
   <div class="en" data-reveal style="--d:.15s">Looking forward to your reply</div>
   <div class="hair" data-reveal style="--d:.25s"></div>
-   
+
   <img src="qr.png" alt="微信/作品集二维码" data-reveal="zoom" style="--d:.3s;width:196px;height:196px;display:block;object-fit:contain;border-radius:12px;padding:12px;background:#fff;box-shadow:0 20px 60px rgba(216,169,85,0.18), 0 0 0 1px rgba(216,169,85,0.25);">
 
   <div class="qr-label" data-reveal="fade" style="--d:.4s;margin-top:18px;font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.28em;font-size:12px;color:#6b655c;">SCAN · 扫码查看动态简历</div>
@@ -1183,13 +1128,12 @@ footer{
 
 
 <!-- ============================================================
-     ↓↓↓ 脚本区：滚动动效引擎（一般不需要改） ↓↓↓
-     ============================================================ -->
+   ↓↓↓ 脚本区：滚动动效引擎（一般不需要改） ↓↓↓
+   ============================================================ -->
 <script>
 (function(){
   'use strict';
 
-  /* ---------- 1. 滚动显现（IntersectionObserver） ---------- */
   var revealEls = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(entries){
@@ -1202,7 +1146,6 @@ footer{
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     revealEls.forEach(function(el){ io.observe(el); });
 
-    /* 时间线里的 job 节点点亮 */
     var jobIo = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (e.isIntersecting) e.target.classList.add('in');
@@ -1214,7 +1157,6 @@ footer{
     document.querySelectorAll('.job').forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* ---------- 2. 滚动统一处理（rAF 节流） ---------- */
   var topnav   = document.getElementById('topnav');
   var progress = document.getElementById('progressBar');
   var tlGrow   = document.getElementById('tlGrow');
@@ -1230,30 +1172,25 @@ footer{
     var y  = window.pageYOffset || document.documentElement.scrollTop;
     var vh = window.innerHeight;
 
-    /* 导航底色 */
     if (topnav) topnav.classList.toggle('solid', y > 60);
 
-    /* 顶部进度条 */
     if (progress) {
       var docH = document.documentElement.scrollHeight - vh;
       progress.style.width = (docH > 0 ? (y / docH) * 100 : 0) + '%';
     }
 
-    /* HERO 视差淡出 */
     if (hero) {
       var hp = clamp(y / (vh * 0.9), 0, 1);
       hero.style.opacity   = String(1 - hp * 0.85);
       hero.style.transform = 'translateY(' + (hp * -60) + 'px)';
     }
 
-    /* 时间线生长 */
     if (tlGrow && timeline) {
       var r  = timeline.getBoundingClientRect();
       var p  = clamp((vh * 0.62 - r.top) / r.height, 0, 1);
       tlGrow.style.setProperty('--p', p.toFixed(4));
     }
 
-    /* 作品横向长廊 */
     if (track && worksSec && window.innerWidth > 900) {
       var r2    = worksSec.getBoundingClientRect();
       var total = worksSec.offsetHeight - vh;
@@ -1277,7 +1214,6 @@ footer{
   window.addEventListener('resize', requestTick);
   onScroll();
 
-  /* ---------- 3. HERO 标题：首屏直接触发 ---------- */
   document.querySelectorAll('.hero h1 .char').forEach(function(c){
     c.style.animationPlayState = 'running';
   });
@@ -1285,8 +1221,8 @@ footer{
 })();
 </script>
 <!-- ============================================================
-     ↑↑↑ 脚本区结束 ↑↑↑
-     ============================================================ -->
+   ↑↑↑ 脚本区结束 ↑↑↑
+   ============================================================ -->
 
 </body>
 </html>
