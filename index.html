@@ -9,7 +9,7 @@
 <meta name="description" content="技术美术 · 次世代3D建模师 | 7年三维领域经验 | ACAA全系列认证 | 贝壳找房技术美术">
 <meta property="og:title" content="雷雨 · 技术美术 / 3D建模师">
 <meta property="og:description" content="7年三维领域经验，ACAA九项认证，覆盖建模、雕刻、特效、实时渲染与VR/AR全流程">
-<meta property="og:image" content="https://leiyu2022.github.io/resume/works/02.png">
+<meta property="og:image" content="https://leiyu2022.github.io/resume/hero.jpg">
 <meta property="og:url" content="https://leiyu2022.github.io/resume/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -183,6 +183,50 @@ section{ position:relative; z-index:2; }
   padding:140px 8vw 120px;
   position:relative;
 }
+
+/* ===== Hero 照片布局 ===== */
+.hero-inner{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:2vw;
+}
+.hero-text{
+  position:relative; z-index:3;
+  flex:1 1 55%;
+}
+.hero-photo{
+  position:absolute; right:0; top:0; bottom:0;
+  width:52%;
+  overflow:hidden;
+}
+.hero-photo img{
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:center 15%;
+  filter:saturate(.85) brightness(.92);
+}
+.hero-photo::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg, var(--ink) 0%, rgba(11,14,24,.55) 30%, rgba(11,14,24,.1) 70%, transparent 100%);
+}
+.hero-avatar{
+  width:82px; height:82px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid var(--gold);
+  box-shadow:0 0 0 4px rgba(216,169,85,.15), 0 12px 36px rgba(0,0,0,.4);
+  flex-shrink:0;
+}
+.hero-avatar img{
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:center 12%;   /* 调这个数字可以微调头像裁剪位置 */
+}
+.name-row{
+  display:flex; align-items:center; gap:28px;
+}
+
 .hero .tag{
   display:flex; align-items:center; gap:18px;
   font-family:'Cormorant Garamond', serif; font-style:italic;
@@ -812,23 +856,36 @@ footer{
 <header class="hero" id="hero">
 
   <!-- ========== ↓↓↓ 修改区 1：姓名 / 求职意向 / 联系方式 ↓↓↓ ========== -->
-  <div class="tag">
-    <span class="dash"></span>
-    个人简历 · PERSONAL RÉSUMÉ
-  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="tag">
+        <span class="dash"></span>
+        个人简历 · PERSONAL RÉSUMÉ
+      </div>
 
-  <h1 aria-label="雷雨">
-    <span class="char" style="animation-delay:.35s">雷</span><span class="char gold" style="animation-delay:.52s">雨</span>
-  </h1>
+      <div class="name-row">
+        <div class="hero-avatar">
+          <img src="hero.jpg" alt="雷雨">
+        </div>
+        <h1 aria-label="雷雨">
+          <span class="char" style="animation-delay:.35s">雷</span><span class="char gold" style="animation-delay:.52s">雨</span>
+        </h1>
+      </div>
 
-  <div class="intent">技术美术 · 次世代 3D 建模师</div>
-  <div class="en">Technical Artist &nbsp;/&nbsp; 3D Modeling Artist</div>
+      <div class="intent">技术美术 · 次世代 3D 建模师</div>
+      <div class="en">Technical Artist &nbsp;/&nbsp; 3D Modeling Artist</div>
 
-  <div class="meta">
-    <div class="item"><span class="lab">TEL</span>166-9229-7198</div>
-    <div class="item"><span class="lab">MAIL</span>ly987107661@163.com</div>
-    <div class="item"><span class="lab">CITY</span>北京</div>
-    <div class="item"><span class="lab">STATUS</span>在职 · 一个月内到岗</div>
+      <div class="meta">
+        <div class="item"><span class="lab">TEL</span>166-9229-7198</div>
+        <div class="item"><span class="lab">MAIL</span>ly987107661@163.com</div>
+        <div class="item"><span class="lab">CITY</span>北京</div>
+        <div class="item"><span class="lab">STATUS</span>在职 · 一个月内到岗</div>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img src="hero.jpg" alt="雷雨">
+    </div>
   </div>
   <!-- ========== ↑↑↑ 修改区 1 结束 ↑↑↑ ========== -->
 
