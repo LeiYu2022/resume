@@ -1,944 +1,482 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>雷雨 · 技术美术 — Technical Artist</title>
-
 <meta name="description" content="技术美术 · 次世代3D建模师 | 7年经验 | ACAA全系列认证">
 <meta property="og:title" content="雷雨 · 技术美术 / 3D建模师">
-<meta property="og:description" content="7年三维领域经验，ACAA九项认证，覆盖建模、雕刻、特效、实时渲染与VR/AR">
+<meta property="og:description" content="7年三维领域经验，ACAA九项认证">
 <meta property="og:image" content="https://leiyu2022.github.io/resume/hero.jpg">
-<meta property="og:url" content="https://leiyu2022.github.io/resume/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@200;300;400;500;700&family=Noto+Serif+SC:wght@300;400;600;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@200;300;400;500;700;900&family=Noto+Serif+SC:wght@300;400;600;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-/* ================================================================
-   浅色科技主题
-   ================================================================ */
 :root{
-  --bg:#f5f8fc;
-  --bg-2:#eaf1f9;
-  --card:#ffffff;
-  --ink:#0c1f3d;
-  --ink-2:#1a3660;
-  --muted:#5b7a9d;
-  --faint:#8da4bf;
-  --line:#d6e3f0;
-  --blue:#2563eb;
-  --blue-2:#1d4ed8;
-  --cyan:#06b6d4;
-  --cyan-2:#22d3ee;
-  --violet:#7c3aed;
-  --warm:#f59e0b;
-  --ice:#e0edff;
-  --ease:cubic-bezier(.22,.75,.25,1);
+  --bg:#000; --bg-2:#0a0a0f; --bg-3:#111118;
+  --surface:rgba(255,255,255,.04);
+  --surface-2:rgba(255,255,255,.07);
+  --glass:rgba(255,255,255,.06);
+  --glass-border:rgba(255,255,255,.1);
+  --text:#f2f2f7; --text-2:#a1a1aa; --text-3:#71717a; --text-4:#52525b;
+  --blue:#2997ff; --cyan:#64d2ff; --violet:#bf5af2;
+  --green:#30d158; --orange:#ff9f0a; --pink:#ff375f;
+  --grad-1:linear-gradient(135deg,#2997ff,#64d2ff);
+  --grad-2:linear-gradient(135deg,#bf5af2,#ff375f);
+  --grad-3:linear-gradient(135deg,#64d2ff,#30d158);
+  --ease:cubic-bezier(.25,.1,0,1);
   --ease-out:cubic-bezier(.16,1,.3,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
-  line-height:1.9;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
+  background:var(--bg);color:var(--text);
+  font-family:'Noto Sans SC','Inter','PingFang SC',sans-serif;
+  line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased;
 }
-::selection{background:rgba(37,99,235,.18);color:var(--ink)}
-::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px}
+::selection{background:rgba(41,151,255,.3);color:#fff}
+::-webkit-scrollbar{width:0}
 
-/* ================================================================
-   像素格画布
-   ================================================================ */
-#pixel-canvas{
-  position:fixed;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-}
-
-/* ================================================================
-   滚动进度
-   ================================================================ */
-#scroll-bar{
-  position:fixed;top:0;left:0;
-  height:3px;width:0;
-  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--violet));
-  z-index:9999;
-  transition:width .08s linear;
-}
-
-/* ================================================================
-   导航
-   ================================================================ */
+/* ===== 导航 ===== */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:999;
-  display:flex;align-items:center;
-  padding:20px 48px;
-  transition:all .5s var(--ease);
+  display:flex;align-items:center;justify-content:center;
+  padding:0 48px;height:56px;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:saturate(180%) blur(24px);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
 }
-nav.scrolled{
-  background:rgba(255,255,255,.85);
-  backdrop-filter:blur(24px) saturate(1.4);
-  -webkit-backdrop-filter:blur(24px) saturate(1.4);
-  padding:12px 48px;
-  border-bottom:1px solid var(--line);
-  box-shadow:0 4px 24px rgba(12,31,61,.06);
+.nav-inner{display:flex;align-items:center;width:100%;max-width:1200px;gap:40px}
+.nav-inner .logo{
+  font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:17px;
+  color:var(--text);text-decoration:none;letter-spacing:.06em;flex-shrink:0;
 }
-nav .logo{
-  font-family:'Noto Serif SC',serif;
-  font-weight:900;font-size:18px;
-  letter-spacing:.28em;
-  color:var(--ink);
-  text-decoration:none;
-  display:flex;align-items:center;gap:12px;
+.nav-links{display:flex;gap:32px;flex:1;justify-content:center}
+.nav-links a{color:var(--text-2);text-decoration:none;font-size:13px;letter-spacing:.04em;transition:color .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  padding:8px 22px;background:var(--blue);border:none;border-radius:980px;
+  color:#fff;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;
+  transition:all .3s var(--ease);flex-shrink:0;
 }
-nav .logo .dot{
-  width:8px;height:8px;
-  background:var(--blue);
-  border-radius:50%;
-  animation:pulse-dot 2s ease-in-out infinite;
-}
-@keyframes pulse-dot{
-  0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.5)}
-  50%{box-shadow:0 0 0 8px rgba(37,99,235,0)}
-}
-nav .links{margin-left:auto;display:flex;gap:32px;list-style:none}
-nav .links a{
-  color:var(--muted);text-decoration:none;
-  font-family:'Chakra Petch',monospace;
-  font-size:12px;letter-spacing:.22em;
-  text-transform:uppercase;
-  transition:color .3s;position:relative;
-}
-nav .links a::after{
-  content:'';position:absolute;bottom:-4px;left:0;
-  width:0;height:2px;background:var(--blue);
-  transition:width .4s var(--ease);
-}
-nav .links a:hover{color:var(--blue)}
-nav .links a:hover::after{width:100%}
+.nav-cta:hover{background:#1a85e8;transform:scale(1.04)}
+.menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
 
-/* ================================================================
-   通用
-   ================================================================ */
-section{position:relative;z-index:2}
-.wrap{max-width:1280px;margin:0 auto;padding:12vh 6vw}
-
-[data-reveal]{
-  opacity:0;transform:translateY(50px);
-  transition:opacity 1s var(--ease-out),transform 1.1s var(--ease-out);
-  transition-delay:var(--d,0s);
-}
-[data-reveal="fade"]{transform:none}
-[data-reveal="left"]{transform:translateX(-60px)}
-[data-reveal="right"]{transform:translateX(60px)}
-[data-reveal="zoom"]{transform:scale(.92)}
-[data-reveal].in{opacity:1;transform:none}
-
-.sec-hd{
-  display:flex;align-items:baseline;gap:20px;
-  padding-bottom:20px;margin-bottom:64px;
-  border-bottom:1px solid var(--line);position:relative;
-}
-.sec-hd .idx{
-  font-family:'JetBrains Mono',monospace;
-  font-size:clamp(48px,5vw,72px);font-weight:300;line-height:1;
-  background:linear-gradient(180deg,var(--blue) 0%,transparent 100%);
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;opacity:.5;
-}
-.sec-hd h2{
-  font-family:'Noto Serif SC',serif;font-weight:900;
-  font-size:clamp(28px,3.5vw,42px);letter-spacing:.18em;color:var(--ink);
-}
-.sec-hd .en{
-  margin-left:auto;
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;letter-spacing:.32em;
-  color:var(--faint);text-transform:uppercase;
-}
-.sec-deco{
-  position:absolute;
-  font-family:'JetBrains Mono',monospace;
-  font-size:clamp(160px,22vw,340px);font-weight:700;line-height:.85;
-  color:transparent;
-  -webkit-text-stroke:1px rgba(37,99,235,.06);
-  pointer-events:none;user-select:none;z-index:0;
-}
-
-/* ================================================================
-   HERO
-   ================================================================ */
+/* ===== HERO ===== */
 .hero{
-  min-height:100vh;
-  display:flex;align-items:center;
-  position:relative;overflow:hidden;
-  padding:120px 8vw 80px;
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;padding:120px 5vw 80px;
 }
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg .orb{position:absolute;border-radius:50%;filter:blur(100px)}
-.hero-bg .orb-1{
-  width:55vw;height:55vw;top:-20%;left:-15%;
-  background:radial-gradient(circle,rgba(37,99,235,.08),transparent 65%);
-}
-.hero-bg .orb-2{
-  width:45vw;height:45vw;top:5%;right:-10%;
-  background:radial-gradient(circle,rgba(124,58,237,.06),transparent 65%);
-}
-.hero-bg .orb-3{
-  width:40vw;height:40vw;bottom:-15%;left:30%;
-  background:radial-gradient(circle,rgba(6,182,212,.06),transparent 65%);
-}
-.hero-bg .grid{
+.hero-bg{position:absolute;inset:0;background:var(--bg)}
+.hero-bg .aurora{position:absolute;border-radius:50%;filter:blur(120px)}
+.hero-bg .a1{width:80vw;height:60vh;top:-20%;left:10%;background:radial-gradient(ellipse,rgba(41,151,255,.18),transparent 65%);animation:aurora1 12s ease-in-out infinite alternate}
+.hero-bg .a2{width:60vw;height:50vh;top:10%;right:-10%;background:radial-gradient(ellipse,rgba(191,90,242,.12),transparent 65%);animation:aurora2 15s ease-in-out infinite alternate}
+.hero-bg .a3{width:70vw;height:45vh;bottom:-15%;left:20%;background:radial-gradient(ellipse,rgba(100,210,255,.1),transparent 65%);animation:aurora3 18s ease-in-out infinite alternate}
+@keyframes aurora1{from{transform:translate(0,0) scale(1)}to{transform:translate(5%,8%) scale(1.15)}}
+@keyframes aurora2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-8%,5%) scale(.95)}}
+@keyframes aurora3{from{transform:translate(0,0) scale(1)}to{transform:translate(4%,-6%) scale(1.12)}}
+.hero-bg .stars{
   position:absolute;inset:0;
   background-image:
-    linear-gradient(rgba(37,99,235,.03) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(37,99,235,.03) 1px,transparent 1px);
-  background-size:80px 80px;
+    radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,.4),transparent),
+    radial-gradient(1px 1px at 30% 60%,rgba(255,255,255,.3),transparent),
+    radial-gradient(1.5px 1.5px at 50% 30%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 70% 70%,rgba(255,255,255,.3),transparent),
+    radial-gradient(1px 1px at 90% 15%,rgba(255,255,255,.4),transparent),
+    radial-gradient(1.5px 1.5px at 15% 85%,rgba(255,255,255,.35),transparent),
+    radial-gradient(1px 1px at 85% 55%,rgba(255,255,255,.3),transparent);
 }
-
-.hero-inner{position:relative;z-index:3;display:flex;align-items:center;width:100%}
-.hero-left{flex:1;max-width:56%}
-
+.hero-content{position:relative;z-index:2;max-width:900px}
 .hero-tag{
-  display:inline-flex;align-items:center;gap:14px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;letter-spacing:.34em;color:var(--blue);
-  text-transform:uppercase;
-  padding:8px 22px;
-  border:1px solid rgba(37,99,235,.2);border-radius:100px;
-  background:rgba(37,99,235,.05);margin-bottom:36px;
+  display:inline-flex;align-items:center;gap:10px;padding:8px 22px;
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:980px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.28em;
+  color:var(--cyan);text-transform:uppercase;margin-bottom:40px;
+  opacity:0;animation:heroFadeUp 1s var(--ease-out) .2s forwards;
 }
-.hero-tag .pulse{
-  width:7px;height:7px;background:var(--blue);
-  border-radius:50%;animation:pulse-dot 2s ease-in-out infinite;
-}
-
+.hero-tag .dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:heroPulse 2s ease-in-out infinite}
+@keyframes heroPulse{0%,100%{box-shadow:0 0 0 0 rgba(48,209,88,.5)}50%{box-shadow:0 0 0 8px rgba(48,209,88,0)}}
 .hero h1{
-  font-family:'Noto Serif SC',serif;font-weight:900;
-  font-size:clamp(110px,16vw,220px);line-height:.95;
-  letter-spacing:.12em;margin-bottom:12px;
+  font-family:'Noto Sans SC',sans-serif;font-weight:900;
+  font-size:clamp(52px,9vw,120px);line-height:1.1;letter-spacing:.02em;margin-bottom:8px;
+  opacity:0;animation:heroFadeUp 1.1s var(--ease-out) .35s forwards;
 }
-.hero h1 .char{
-  display:inline-block;color:var(--ink);
-  opacity:0;filter:blur(20px);
-  transform:translateY(60px) scale(.9);
-  animation:char-reveal 1.4s var(--ease-out) forwards;
-}
-.hero h1 .char:nth-child(2){animation-delay:.25s}
-@keyframes char-reveal{
-  to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
-}
-
-.hero-role{
-  font-family:'Chakra Petch',monospace;
-  font-size:clamp(16px,2vw,22px);letter-spacing:.38em;
-  color:var(--blue);text-transform:uppercase;
-  margin-bottom:10px;
-  opacity:0;animation:fade-up 1s var(--ease-out) .8s forwards;
-}
+.hero h1 .bg-grad{background:var(--grad-1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero-sub{
-  font-family:'JetBrains Mono',monospace;
-  font-size:clamp(11px,1.2vw,13px);letter-spacing:.28em;
-  color:var(--faint);text-transform:uppercase;
-  opacity:0;animation:fade-up 1s var(--ease-out) 1s forwards;
+  font-family:'Noto Sans SC',sans-serif;font-size:clamp(20px,3vw,36px);
+  font-weight:300;letter-spacing:.12em;color:var(--text-2);margin-bottom:6px;
+  opacity:0;animation:heroFadeUp .9s var(--ease-out) .5s forwards;
 }
-.hero-line{
-  width:120px;height:2px;
-  background:linear-gradient(90deg,var(--blue),transparent);
-  margin:36px 0;
-  opacity:0;animation:fade-up 1s var(--ease-out) 1.1s forwards;
+.hero-en{
+  font-family:'Inter',sans-serif;font-size:clamp(13px,1.5vw,18px);
+  font-weight:300;letter-spacing:.22em;color:var(--text-3);text-transform:uppercase;margin-bottom:40px;
+  opacity:0;animation:heroFadeUp .9s var(--ease-out) .6s forwards;
 }
-.hero-pills{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade-up 1s var(--ease-out) 1.3s forwards}
-.hero-pills .pill{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:10px 22px;
-  background:var(--card);
-  border:1px solid var(--line);border-radius:100px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;letter-spacing:.16em;color:var(--ink-2);
-  transition:all .4s var(--ease);text-decoration:none;
+.hero-desc{
+  font-size:clamp(16px,1.8vw,21px);font-weight:300;color:var(--text-2);
+  line-height:2;max-width:680px;margin:0 auto 48px;
+  opacity:0;animation:heroFadeUp .9s var(--ease-out) .7s forwards;
 }
-.hero-pills .pill:hover{
-  border-color:var(--blue);color:var(--blue);
-  transform:translateY(-3px);
-  box-shadow:0 8px 30px rgba(37,99,235,.12);
+.hero-btns{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:heroFadeUp .9s var(--ease-out) .85s forwards;
 }
-.hero-pills .pill .lb{color:var(--blue);font-weight:600}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 
-.hero-right{flex:0 0 38%;display:flex;justify-content:center;align-items:center}
-.hero-photo-wrap{position:relative;width:100%;max-width:420px}
-.hero-photo-wrap .ring{
-  position:absolute;inset:-20px;
-  border:1px solid rgba(37,99,235,.12);border-radius:50%;
-  animation:spin-slow 30s linear infinite;
+/* 按钮 */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:16px 36px;
+  border-radius:980px;font-family:'Inter','Noto Sans SC',sans-serif;
+  font-size:17px;font-weight:500;text-decoration:none;cursor:pointer;
+  transition:all .4s var(--ease);border:none;position:relative;overflow:hidden;
 }
-.hero-photo-wrap .ring::before{
-  content:'';position:absolute;top:-4px;left:50%;
-  width:8px;height:8px;background:var(--blue);
-  border-radius:50%;box-shadow:0 0 12px var(--blue);
-}
-@keyframes spin-slow{to{transform:rotate(360deg)}}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 24px rgba(41,151,255,.3)}
+.btn-primary:hover{background:#1a85e8;transform:scale(1.05);box-shadow:0 8px 40px rgba(41,151,255,.4)}
+.btn-secondary{background:var(--glass);color:var(--text);border:1px solid var(--glass-border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.btn-secondary:hover{background:var(--surface-2);transform:scale(1.05);border-color:rgba(255,255,255,.2)}
 
-.hero-photo{
-  width:100%;aspect-ratio:3/4;
-  border-radius:200px 200px 24px 24px;overflow:hidden;
-  border:1px solid rgba(37,99,235,.1);
-  box-shadow:0 0 80px rgba(37,99,235,.08),0 40px 80px rgba(12,31,61,.1);
+.scroll-hint{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:0;animation:heroFadeUp 1s var(--ease-out) 1.4s forwards;z-index:5;
+}
+.scroll-hint .txt{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.32em;color:var(--text-4);text-transform:uppercase}
+.scroll-hint .line{width:1.5px;height:44px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;position:relative}
+.scroll-hint .line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:50%;background:var(--blue);animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%{top:-50%}100%{top:110%}}
+
+/* ===== 通用 Section ===== */
+section{position:relative;z-index:2}
+.section{max-width:1200px;margin:0 auto;padding:140px 48px}
+.section-label{font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin-bottom:16px}
+.section-title{font-family:'Noto Sans SC',sans-serif;font-weight:900;font-size:clamp(36px,5vw,72px);line-height:1.15;letter-spacing:.02em;margin-bottom:20px}
+.section-desc{font-size:clamp(17px,2vw,22px);font-weight:300;color:var(--text-2);line-height:1.9;max-width:720px}
+
+[data-reveal]{opacity:0;transform:translateY(50px);transition:opacity 1s var(--ease-out),transform 1.1s var(--ease-out);transition-delay:var(--d,0s)}
+[data-reveal="left"]{transform:translateX(-60px)}
+[data-reveal="right"]{transform:translateX(60px)}
+[data-reveal="scale"]{transform:scale(.9)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ===== 数据条 ===== */
+.stats-section{padding:80px 48px;background:linear-gradient(180deg,var(--bg),var(--bg-2));border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-item{text-align:center;padding:20px}
+.stat-item .num{font-family:'Inter',sans-serif;font-size:clamp(48px,5vw,72px);font-weight:800;line-height:1}
+.stat-item .num.c1{background:var(--grad-1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-item .num.c2{background:var(--grad-2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-item .num.c3{background:var(--grad-3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-item .num .sfx{font-size:.55em;vertical-align:super}
+.stat-item .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.28em;color:var(--text-3);text-transform:uppercase;margin-top:10px}
+
+/* ===== 核心能力 ===== */
+.features-section{padding:160px 48px}
+.features-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.feature-item{padding:48px 36px;background:var(--glass);border:1px solid var(--glass-border);border-radius:28px;transition:all .5s var(--ease)}
+.feature-item:hover{background:var(--surface-2);transform:translateY(-8px);border-color:rgba(255,255,255,.15);box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.feature-icon{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:28px}
+.fi-1{background:rgba(41,151,255,.12);border:1px solid rgba(41,151,255,.2)}
+.fi-2{background:rgba(100,210,255,.12);border:1px solid rgba(100,210,255,.2)}
+.fi-3{background:rgba(191,90,242,.12);border:1px solid rgba(191,90,242,.2)}
+.feature-item h3{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:24px;letter-spacing:.04em;margin-bottom:12px}
+.feature-item p{font-size:15px;font-weight:300;color:var(--text-2);line-height:1.9}
+
+/* ===== 工作经历 ===== */
+.exp-section{padding:160px 48px;background:var(--bg-2)}
+.exp-timeline{max-width:900px;margin:60px auto 0;position:relative}
+.exp-timeline::before{content:'';position:absolute;left:120px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,rgba(41,151,255,.3),rgba(100,210,255,.1),transparent)}
+.exp-entry{position:relative;display:grid;grid-template-columns:100px 1fr;gap:48px;padding-bottom:60px}
+.exp-entry:last-child{padding-bottom:0}
+.exp-date{text-align:right;padding-top:6px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--blue)}
+.exp-node{position:absolute;left:114px;top:10px;width:14px;height:14px;border:2px solid var(--blue);border-radius:50%;background:var(--bg);z-index:2;transition:all .5s var(--ease)}
+.exp-entry.in .exp-node{background:var(--blue);box-shadow:0 0 0 6px rgba(41,151,255,.15),0 0 24px rgba(41,151,255,.3)}
+.exp-content{padding:28px 32px;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;transition:all .4s var(--ease)}
+.exp-content:hover{background:var(--surface-2);border-color:rgba(255,255,255,.12)}
+.exp-co{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:22px;letter-spacing:.04em;margin-bottom:4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.exp-co .tag{padding:3px 14px;background:rgba(41,151,255,.12);border:1px solid rgba(41,151,255,.2);border-radius:980px;font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:.12em;color:var(--blue);font-weight:500}
+.exp-role{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.28em;color:var(--cyan);text-transform:uppercase;margin-bottom:18px}
+.exp-content ul{list-style:none}
+.exp-content ul li{position:relative;padding-left:24px;margin-bottom:10px;font-size:15px;font-weight:300;color:var(--text-2);line-height:1.9}
+.exp-content ul li::before{content:'';position:absolute;left:0;top:13px;width:12px;height:2px;background:var(--blue);border-radius:2px;transition:width .3s var(--ease)}
+.exp-content ul li:hover::before{width:20px}
+
+/* ===== 项目 ===== */
+.projects-section{padding:160px 48px}
+.project-block{max-width:1200px;margin:0 auto 120px}
+.project-block:last-child{margin-bottom:0}
+.project-hero{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:21/9;margin-bottom:40px}
+.project-hero .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:18px;letter-spacing:.32em;color:rgba(255,255,255,.4);text-transform:uppercase}
+.project-hero img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.project-block:hover .project-hero img{transform:scale(1.05)}
+.ph-1{background:linear-gradient(135deg,#0c2048,#1a6dd4)}
+.ph-2{background:linear-gradient(135deg,#072a3f,#00b4d8)}
+.ph-3{background:linear-gradient(135deg,#1a0d4e,#7c3aed)}
+.ph-4{background:linear-gradient(135deg,#08261e,#10b981)}
+.project-info-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+.project-meta .p-num{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.32em;color:var(--blue);font-weight:600}
+.project-meta h3{font-family:'Noto Sans SC',sans-serif;font-weight:900;font-size:clamp(28px,3.5vw,44px);letter-spacing:.04em;line-height:1.3;margin:12px 0 8px}
+.project-meta .p-sub{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.24em;color:var(--text-3);text-transform:uppercase;margin-bottom:20px}
+.p-tags{display:flex;flex-wrap:wrap;gap:8px}
+.p-tags span{padding:6px 18px;background:var(--glass);border:1px solid var(--glass-border);border-radius:980px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--cyan)}
+.project-detail ul{list-style:none}
+.project-detail ul li{position:relative;padding-left:24px;margin-bottom:12px;font-size:16px;font-weight:300;color:var(--text-2);line-height:1.9}
+.project-detail ul li::before{content:'';position:absolute;left:0;top:14px;width:12px;height:2px;background:var(--grad-1);border-radius:2px}
+
+/* ===== 视频 ===== */
+.video-section{padding:160px 48px;background:var(--bg-2)}
+.video-main{max-width:1000px;margin:60px auto 0;border-radius:28px;overflow:hidden;border:1px solid var(--glass-border);background:var(--glass)}
+.video-frame{position:relative;padding-top:56.25%;overflow:hidden}
+.video-frame iframe,.video-frame video{position:absolute;inset:0;width:100%;height:100%;border:none}
+.video-caption{padding:28px 36px}
+.video-caption h3{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:24px;letter-spacing:.06em;margin-bottom:6px}
+.video-caption p{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--text-3)}
+.video-grid{max-width:1000px;margin:32px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.video-item{border-radius:24px;overflow:hidden;border:1px solid var(--glass-border);background:var(--glass)}
+.video-item .video-caption{padding:20px 28px}
+.video-item .video-caption h3{font-size:20px}
+
+/* ===== 技能 ===== */
+.skills-section{padding:160px 48px}
+.skills-wrap{max-width:1000px;margin:60px auto 0}
+.skill-cats{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.skill-panel{padding:36px 32px;background:var(--glass);border:1px solid var(--glass-border);border-radius:24px}
+.skill-panel h4{font-family:'Noto Sans SC',sans-serif;font-size:20px;font-weight:700;letter-spacing:.06em;margin-bottom:24px}
+.skill-row{margin-bottom:18px}
+.skill-row .top{display:flex;justify-content:space-between;margin-bottom:6px}
+.skill-row .name{font-size:14px;font-weight:400;color:var(--text-2)}
+.skill-row .lvl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;color:var(--blue)}
+.skill-bar{height:3px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.skill-bar .fill{height:100%;width:0;border-radius:3px;background:var(--grad-1);transition:width 1.2s var(--ease-out)}
+.skills-wrap.in .skill-bar .fill{width:var(--w,0%)}
+.tools-tags{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px}
+.tools-tags .tag{padding:8px 22px;background:var(--glass);border:1px solid var(--glass-border);border-radius:980px;font-family:'Inter','Noto Sans SC',sans-serif;font-size:13px;letter-spacing:.06em;color:var(--text-2);transition:all .3s var(--ease)}
+.tools-tags .tag b{color:var(--blue);margin-right:6px}
+.tools-tags .tag:hover{border-color:rgba(41,151,255,.3);background:rgba(41,151,255,.08);color:var(--text);transform:translateY(-3px)}
+
+/* ===== 证书 ===== */
+.certs-section{padding:160px 48px;background:var(--bg-2)}
+.certs-grid{max-width:1100px;margin:60px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert-card{padding:28px 24px;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;transition:all .4s var(--ease)}
+.cert-card:hover{background:var(--surface-2);transform:translateY(-6px);border-color:rgba(41,151,255,.2)}
+.cert-card .c-no{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.24em;color:var(--blue);font-weight:500}
+.cert-card .c-name{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:18px;letter-spacing:.04em;margin:8px 0 4px}
+.cert-card .c-org{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.32em;color:var(--text-3);text-transform:uppercase}
+
+/* ================================================================
+   ★★★ 3D 轮播画廊 · HarmonyOS 风格 ★★★
+   ================================================================ */
+.portfolio-section{padding:160px 48px}
+.showcase{
   position:relative;
+  width:100%;
+  height:clamp(420px,65vh,720px);
+  overflow:hidden;
+  perspective:1600px;
+  margin-top:60px;
 }
-.hero-photo img{
-  width:100%;height:100%;object-fit:cover;object-position:center 15%;
-  filter:saturate(.92) brightness(1.02);
-  transition:transform 1.2s var(--ease);
+.showcase-track{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
 }
-.hero-photo:hover img{transform:scale(1.05)}
-
-.scroll-ind{
-  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-  opacity:0;animation:fade-up 1s var(--ease-out) 2s forwards;z-index:5;
+.showcase-item{
+  position:absolute;
+  width:clamp(320px,52%,760px);
+  height:82%;top:9%;left:50%;
+  border-radius:24px;overflow:hidden;
+  transition:all .9s cubic-bezier(.25,.1,0,1);
+  cursor:pointer;will-change:transform,opacity;
 }
-.scroll-ind .txt{
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px;letter-spacing:.32em;color:var(--faint);text-transform:uppercase;
-}
-.scroll-ind .track{
-  width:1.5px;height:50px;
-  background:rgba(37,99,235,.12);border-radius:2px;
-  position:relative;overflow:hidden;
-}
-.scroll-ind .track::after{
-  content:'';position:absolute;top:-100%;left:0;
-  width:100%;height:60%;
-  background:linear-gradient(180deg,transparent,var(--blue));
-  animation:scroll-drop 2s ease-in-out infinite;
-}
-@keyframes scroll-drop{0%{top:-60%}100%{top:120%}}
-@keyframes fade-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-
-/* ================================================================
-   数据条
-   ================================================================ */
-.stats-bar{
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:var(--card);
-}
-.stats-inner{
-  max-width:1280px;margin:0 auto;padding:48px 6vw;
-  display:grid;grid-template-columns:repeat(4,1fr);
-}
-.stat-item{
-  text-align:center;padding:20px;
-  border-right:1px solid var(--line);
-}
-.stat-item:last-child{border-right:none}
-.stat-item .num{
-  font-family:'JetBrains Mono',monospace;
-  font-size:clamp(44px,5vw,68px);font-weight:700;line-height:1;
-  background:linear-gradient(180deg,var(--blue),var(--violet));
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.stat-item .num .suffix{font-size:.55em;vertical-align:super}
-.stat-item .label{
-  margin-top:10px;
-  font-family:'Chakra Petch',monospace;
-  font-size:11px;letter-spacing:.28em;
-  color:var(--faint);text-transform:uppercase;
-}
-
-/* ================================================================
-   宣言
-   ================================================================ */
-.manifesto{min-height:65vh;display:flex;align-items:center;padding:16vh 8vw}
-.manifesto-text{max-width:1000px}
-.manifesto-text .line{overflow:hidden;display:block}
-.manifesto-text .line span{
-  display:block;
-  font-family:'Noto Serif SC',serif;font-weight:300;
-  font-size:clamp(28px,4.2vw,56px);line-height:1.85;
-  letter-spacing:.12em;color:var(--ink);
-  transform:translateY(110%);
-  transition:transform 1.1s var(--ease-out);
-  transition-delay:var(--d,0s);
-}
-.manifesto-text.in .line span{transform:translateY(0)}
-.manifesto-text .line span em{
-  font-style:normal;
-  background:linear-gradient(135deg,var(--blue),var(--cyan));
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.manifesto-sub{
-  margin-top:40px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:12px;letter-spacing:.28em;
-  color:var(--faint);text-transform:uppercase;
-  opacity:0;transition:opacity 1s var(--ease-out) .8s;
-}
-.manifesto-text.in + .manifesto-sub{opacity:1}
-
-/* ================================================================
-   01 工作经历
-   ================================================================ */
-.timeline{position:relative}
-.tl-track{position:absolute;left:180px;top:0;bottom:0;width:2px;background:var(--line)}
-.tl-fill{
-  position:absolute;top:0;left:0;width:100%;height:100%;
-  transform-origin:top;transform:scaleY(var(--p,0));
-  background:linear-gradient(180deg,var(--blue),var(--cyan),var(--violet));
-  transition:transform .15s linear;
-}
-.tl-item{position:relative;display:grid;grid-template-columns:150px 1fr;gap:60px;padding:0 0 80px}
-.tl-item:last-child{padding-bottom:0}
-.tl-left{text-align:right;padding-top:6px}
-.tl-left .date{
-  font-family:'JetBrains Mono',monospace;
-  font-size:13px;letter-spacing:.16em;color:var(--blue);font-weight:500;
-}
-.tl-left .badge{
-  display:inline-block;margin-top:10px;padding:4px 16px;
-  border:1px solid rgba(37,99,235,.25);border-radius:100px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:9px;letter-spacing:.28em;color:var(--blue);text-transform:uppercase;
-}
-.tl-left .badge.dim{border-color:var(--line);color:var(--faint)}
-.tl-node{
-  position:absolute;left:174px;top:12px;
-  width:14px;height:14px;background:var(--bg);
-  border:2px solid var(--blue);border-radius:50%;
-  transition:all .6s var(--ease);
-}
-.tl-item.in .tl-node{
-  background:var(--blue);
-  box-shadow:0 0 0 6px rgba(37,99,235,.12),0 0 30px rgba(37,99,235,.3);
-}
-.tl-right .co{
-  font-family:'Noto Serif SC',serif;font-weight:700;
-  font-size:clamp(22px,2.5vw,30px);letter-spacing:.1em;
-  color:var(--ink);margin-bottom:4px;
-}
-.tl-right .co .sep{color:var(--blue);padding:0 10px;font-weight:300}
-.tl-right .co .tag{
-  display:inline-block;vertical-align:6px;margin-left:12px;padding:2px 14px;
-  background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.18);
-  border-radius:100px;
-  font-family:'Noto Sans SC',sans-serif;
-  font-size:10px;letter-spacing:.22em;color:var(--blue);font-weight:400;
-}
-.tl-right .role{
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;letter-spacing:.32em;color:var(--cyan);
-  text-transform:uppercase;margin:8px 0 20px;
-}
-.tl-right ul{list-style:none}
-.tl-right ul li{
-  position:relative;padding-left:24px;margin-bottom:12px;
-  font-size:15px;font-weight:300;color:var(--ink-2);letter-spacing:.04em;
-}
-.tl-right ul li::before{
-  content:'';position:absolute;left:0;top:14px;
-  width:12px;height:1.5px;
-  background:linear-gradient(90deg,var(--blue),transparent);
-  transition:width .3s var(--ease);
-}
-.tl-right ul li:hover::before{width:20px}
-
-/* ================================================================
-   02 项目经历
-   ================================================================ */
-.project-row{
-  display:grid;grid-template-columns:1fr 1fr;gap:0;
-  min-height:70vh;margin-bottom:40px;
-  border:1px solid var(--line);border-radius:20px;overflow:hidden;
-  background:var(--card);
-  transition:all .6s var(--ease);
-}
-.project-row:hover{
-  border-color:rgba(37,99,235,.2);
-  box-shadow:0 20px 60px rgba(37,99,235,.06);
-}
-.project-row.flip{direction:rtl}
-.project-row.flip > *{direction:ltr}
-
-.project-visual{position:relative;overflow:hidden;min-height:380px}
-.project-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
-.project-row:hover .project-visual img{transform:scale(1.06)}
-.project-visual .placeholder{
-  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-  font-family:'JetBrains Mono',monospace;
-  font-size:13px;letter-spacing:.35em;color:rgba(255,255,255,.5);text-transform:uppercase;
-}
-.pv-1{background:linear-gradient(135deg,#1e40af,#3b82f6)}
-.pv-2{background:linear-gradient(135deg,#0e7490,#22d3ee)}
-.pv-3{background:linear-gradient(135deg,#5b21b6,#8b5cf6)}
-.pv-4{background:linear-gradient(135deg,#065f46,#10b981)}
-
-.project-body{padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
-.project-body .num{
-  font-family:'JetBrains Mono',monospace;
-  font-size:12px;letter-spacing:.32em;color:var(--blue);font-weight:500;
-}
-.project-body h3{
-  font-family:'Noto Serif SC',serif;font-weight:700;
-  font-size:clamp(22px,2.4vw,30px);letter-spacing:.12em;
-  color:var(--ink);margin:12px 0 6px;
-}
-.project-body .sub{
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px;letter-spacing:.26em;
-  color:var(--faint);text-transform:uppercase;margin-bottom:24px;
-}
-.project-body ul{list-style:none;flex:1}
-.project-body ul li{
-  position:relative;padding-left:22px;margin-bottom:10px;
-  font-size:14px;font-weight:300;color:var(--ink-2);line-height:1.9;
-}
-.project-body ul li::before{
-  content:'';position:absolute;left:0;top:13px;
-  width:10px;height:1.5px;background:var(--blue);
-}
-.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.project-tags span{
-  padding:5px 16px;
-  background:var(--ice);border:1px solid rgba(37,99,235,.12);
-  border-radius:100px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px;letter-spacing:.18em;color:var(--blue-2);
-  transition:all .3s var(--ease);
-}
-.project-tags span:hover{
-  background:rgba(37,99,235,.12);border-color:var(--blue);color:var(--blue);
-}
-
-/* ================================================================
-   03 技能
-   ================================================================ */
-.skills-area{display:grid;grid-template-columns:1fr 1fr;gap:60px}
-.skill-cat h3{
-  font-family:'Noto Serif SC',serif;font-weight:700;
-  font-size:20px;letter-spacing:.16em;color:var(--ink);margin-bottom:6px;
-}
-.skill-cat .cat-en{
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px;letter-spacing:.28em;
-  color:var(--faint);text-transform:uppercase;margin-bottom:24px;
-}
-.skill-item{margin-bottom:18px}
-.skill-item .top{display:flex;justify-content:space-between;margin-bottom:8px}
-.skill-item .name{font-size:13.5px;letter-spacing:.12em;color:var(--ink-2);font-weight:400}
-.skill-item .lvl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;color:var(--blue)}
-.skill-item .bar{height:3px;background:rgba(37,99,235,.08);border-radius:2px;overflow:hidden}
-.skill-item .bar .fill{
-  height:100%;width:0;border-radius:2px;
-  background:linear-gradient(90deg,var(--blue),var(--cyan));
-  transition:width 1.2s var(--ease-out);
-}
-.skills-area.in .skill-item .bar .fill{width:var(--w,0%)}
-
-.tools-cloud{margin-top:60px;display:flex;flex-wrap:wrap;gap:10px}
-.tools-cloud .tool{
-  padding:8px 22px;
-  background:var(--card);border:1px solid var(--line);border-radius:100px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;letter-spacing:.18em;color:var(--ink-2);
-  transition:all .4s var(--ease);
-}
-.tools-cloud .tool b{color:var(--blue);font-weight:600;margin-right:6px}
-.tools-cloud .tool:hover{
-  border-color:var(--blue);background:var(--ice);color:var(--blue);
-  transform:translateY(-4px);
-  box-shadow:0 8px 24px rgba(37,99,235,.1);
-}
-
-/* ================================================================
-   04 证书
-   ================================================================ */
-.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cert-card{
-  padding:28px 24px;background:var(--card);
-  border:1px solid var(--line);border-radius:14px;
-  position:relative;overflow:hidden;
-  transition:all .5s var(--ease);
-}
-.cert-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2.5px;
-  background:linear-gradient(90deg,var(--blue),var(--cyan));
-  transform:scaleX(0);transform-origin:left;
-  transition:transform .5s var(--ease);
-}
-.cert-card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(37,99,235,.25);
-  box-shadow:0 16px 48px rgba(37,99,235,.08);
-}
-.cert-card:hover::before{transform:scaleX(1)}
-.cert-card .cno{
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;letter-spacing:.26em;color:var(--blue);font-weight:500;
-}
-.cert-card .cname{
-  font-family:'Noto Serif SC',serif;font-weight:600;
-  font-size:17px;letter-spacing:.1em;color:var(--ink);margin:10px 0 4px;
-}
-.cert-card .corg{
-  font-family:'JetBrains Mono',monospace;
-  font-size:9px;letter-spacing:.34em;color:var(--faint);text-transform:uppercase;
-}
-.cert-card .check{
-  position:absolute;top:24px;right:20px;
-  width:28px;height:28px;border-radius:50%;
-  background:rgba(37,99,235,.08);
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;transition:opacity .4s;
-}
-.cert-card:hover .check{opacity:1}
-.cert-card .check svg{width:14px;height:14px;stroke:var(--blue);fill:none;stroke-width:2.5}
-.cert-sum{
-  margin-top:48px;text-align:center;
-  font-family:'JetBrains Mono',monospace;
-  font-size:clamp(13px,1.5vw,17px);letter-spacing:.22em;
-  color:var(--faint);text-transform:uppercase;
-}
-.cert-sum b{
-  background:linear-gradient(90deg,var(--blue),var(--cyan));
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;font-weight:700;
-}
-
-/* ================================================================
-   05 作品
-   ================================================================ */
-.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pf-card{
-  position:relative;border-radius:16px;overflow:hidden;
-  border:1px solid var(--line);background:var(--card);
-  aspect-ratio:4/3;
-  transition:all .6s var(--ease);
-}
-.pf-card:nth-child(1),.pf-card:nth-child(4){grid-column:span 2;aspect-ratio:16/9}
-.pf-card:hover{
-  transform:translateY(-8px) scale(1.01);
-  border-color:rgba(37,99,235,.2);
-  box-shadow:0 24px 64px rgba(37,99,235,.1);
-}
-.pf-card img{
-  width:100%;height:100%;object-fit:contain;
-  background:var(--bg-2);
-  transition:transform 1s var(--ease);
-}
-.pf-card:hover img{transform:scale(1.05)}
-.pf-card .spot{
-  position:absolute;inset:0;opacity:0;
-  background:radial-gradient(circle 300px at var(--mx,50%) var(--my,50%),
-    rgba(37,99,235,.08),transparent 70%);
-  transition:opacity .5s;pointer-events:none;z-index:2;
-}
-.pf-card:hover .spot{opacity:1}
-.pf-card .info{
+.showcase-item img{width:100%;height:100%;object-fit:cover;display:block}
+.showcase-item .sc-overlay{
   position:absolute;bottom:0;left:0;right:0;
-  padding:20px 24px;
-  background:linear-gradient(0deg,rgba(255,255,255,.92),transparent);
-  z-index:3;
+  padding:32px 28px;
+  background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);
+  pointer-events:none;
 }
-.pf-card .info .t{
-  font-family:'Noto Serif SC',serif;font-weight:600;
-  font-size:16px;letter-spacing:.12em;color:var(--ink);
+.showcase-item .sc-overlay .sc-title{
+  font-family:'Noto Sans SC',sans-serif;font-weight:700;
+  font-size:clamp(18px,2vw,26px);letter-spacing:.06em;color:#fff;
 }
-.pf-card .info .s{
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px;letter-spacing:.22em;color:var(--blue);
+.showcase-item .sc-overlay .sc-sub{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.22em;color:rgba(255,255,255,.65);
   text-transform:uppercase;margin-top:4px;
 }
-
-/* ================================================================
-   跑马灯
-   ================================================================ */
-.marquee{
-  padding:60px 0;overflow:hidden;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+.showcase-item.pos-center{
+  transform:translateX(-50%) translateZ(0) rotateY(0deg) scale(1);
+  opacity:1;z-index:10;
 }
-.marquee-track{display:flex;animation:marquee 30s linear infinite;white-space:nowrap}
-.marquee-track span{
-  font-family:'Noto Serif SC',serif;font-weight:900;
-  font-size:clamp(32px,4vw,56px);letter-spacing:.18em;
-  color:transparent;
-  -webkit-text-stroke:1px rgba(37,99,235,.12);
-  padding:0 40px;flex-shrink:0;
+.showcase-item.pos-left{
+  transform:translateX(-115%) translateZ(-300px) rotateY(38deg) scale(.82);
+  opacity:.65;z-index:5;
 }
-.marquee-track span:nth-child(even){-webkit-text-stroke-color:rgba(124,58,237,.1)}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ================================================================
-   06 自我评价
-   ================================================================ */
-.about-area{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-.about-quote{position:relative;padding:40px 0 40px 36px;border-left:2px solid var(--blue)}
-.about-quote .mark{
-  position:absolute;left:18px;top:0;
-  font-family:'JetBrains Mono',monospace;
-  font-size:120px;line-height:1;color:rgba(37,99,235,.06);
+.showcase-item.pos-right{
+  transform:translateX(15%) translateZ(-300px) rotateY(-38deg) scale(.82);
+  opacity:.65;z-index:5;
 }
-.about-quote p{
-  font-family:'Noto Serif SC',serif;font-weight:300;
-  font-size:clamp(16px,1.8vw,21px);line-height:2.2;
-  letter-spacing:.1em;color:var(--ink-2);
+.showcase-item.pos-far-left{
+  transform:translateX(-165%) translateZ(-550px) rotateY(55deg) scale(.6);
+  opacity:0;z-index:1;
 }
-.about-quote p b{color:var(--blue);font-weight:600}
-.about-info{display:flex;flex-direction:column;gap:20px}
-.about-info .row{display:flex;padding:16px 0;border-bottom:1px solid var(--line)}
-.about-info .row .k{
-  flex:0 0 100px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;letter-spacing:.24em;color:var(--blue);
-  text-transform:uppercase;padding-top:2px;
+.showcase-item.pos-far-right{
+  transform:translateX(65%) translateZ(-550px) rotateY(-55deg) scale(.6);
+  opacity:0;z-index:1;
 }
-.about-info .row .v{font-size:15px;font-weight:300;color:var(--ink-2);letter-spacing:.06em}
-
-/* ================================================================
-   CTA
-   ================================================================ */
-.cta{
-  min-height:80vh;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  padding:14vh 8vw;text-align:center;
+.showcase-nav{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:20px;z-index:20;
 }
-.cta .tiny{
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;letter-spacing:.42em;color:var(--blue);text-transform:uppercase;
-}
-.cta h2{
-  margin:28px 0 0;
-  font-family:'Noto Serif SC',serif;font-weight:900;
-  font-size:clamp(40px,6.5vw,84px);letter-spacing:.22em;line-height:1.5;color:var(--ink);
-}
-.cta h2 .glow{
-  background:linear-gradient(135deg,var(--blue),var(--cyan));
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.cta .sub{
-  margin-top:18px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:12px;letter-spacing:.32em;color:var(--faint);text-transform:uppercase;
-}
-.cta .divider{
-  width:80px;height:2px;margin:48px 0;
-  background:linear-gradient(90deg,transparent,var(--blue),transparent);
-}
-
-.magnetic-wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:20px}
-.mag-btn{
-  display:inline-flex;align-items:center;gap:14px;
-  padding:18px 42px;
-  border:1.5px solid rgba(37,99,235,.2);border-radius:100px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:13px;letter-spacing:.22em;color:var(--ink);
-  text-decoration:none;background:var(--card);
-  transition:all .5s var(--ease);position:relative;overflow:hidden;
-}
-.mag-btn::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,var(--blue),var(--blue-2));
-  opacity:0;transition:opacity .5s;z-index:-1;border-radius:100px;
-}
-.mag-btn:hover{
-  color:#fff;border-color:var(--blue);
-  transform:translateY(-4px);
-  box-shadow:0 16px 48px rgba(37,99,235,.2);
-}
-.mag-btn:hover::before{opacity:1}
-.mag-btn .lb{font-size:10px;color:var(--blue);transition:color .5s}
-.mag-btn:hover .lb{color:rgba(255,255,255,.6)}
-
-.cta-qr{
-  margin-top:56px;width:180px;height:180px;
-  border:1px solid var(--line);border-radius:20px;
+.sc-btn{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.2);
+  color:#fff;font-size:20px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  background:var(--card);overflow:hidden;
-  transition:all .5s var(--ease);position:relative;
+  transition:all .4s cubic-bezier(.25,.1,0,1);
 }
-.cta-qr:hover{
-  transform:scale(1.06) rotate(-1deg);
-  box-shadow:0 20px 60px rgba(37,99,235,.12);border-color:var(--blue);
-}
+.sc-btn:hover{background:rgba(255,255,255,.22);transform:scale(1.1)}
+.sc-btn:active{transform:scale(.95)}
+.sc-dots{display:flex;gap:8px}
+.sc-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .4s cubic-bezier(.25,.1,0,1)}
+.sc-dot.active{width:28px;border-radius:980px;background:var(--blue)}
+
+/* ===== 关于 ===== */
+.about-section{padding:160px 48px;background:var(--bg-2)}
+.about-grid{max-width:1100px;margin:60px auto 0;display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.about-quote{padding:48px;background:var(--glass);border:1px solid var(--glass-border);border-radius:28px}
+.about-quote .mark{font-family:'Inter',sans-serif;font-size:100px;line-height:.8;background:var(--grad-1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.2}
+.about-quote p{font-family:'Noto Sans SC',sans-serif;font-size:18px;font-weight:300;line-height:2.2;color:var(--text-2)}
+.about-quote p b{color:var(--blue);font-weight:600}
+.about-info{display:flex;flex-direction:column;gap:2px}
+.about-row{display:flex;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.about-row .k{flex:0 0 100px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--blue);text-transform:uppercase}
+.about-row .v{font-size:15px;font-weight:300;color:var(--text-2)}
+
+/* ===== CTA ===== */
+.cta-section{padding:200px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-section .bg-glow{position:absolute;width:800px;height:600px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(41,151,255,.12),transparent 65%);filter:blur(80px);pointer-events:none}
+.cta-section .tiny{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.42em;color:var(--blue);text-transform:uppercase}
+.cta-section h2{font-family:'Noto Sans SC',sans-serif;font-weight:900;font-size:clamp(44px,7vw,100px);letter-spacing:.06em;line-height:1.3;margin:28px 0 0}
+.cta-section h2 .glow{background:var(--grad-1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cta-section .sub{font-family:'Inter',sans-serif;font-size:18px;letter-spacing:.12em;color:var(--text-3);margin-top:12px}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:56px}
+.cta-qr{margin:52px auto 0;width:160px;height:160px;background:rgba(255,255,255,.04);border:1px solid var(--glass-border);border-radius:24px;overflow:hidden;transition:all .4s var(--ease)}
+.cta-qr:hover{transform:scale(1.06);border-color:rgba(41,151,255,.3)}
 .cta-qr img{width:100%;height:100%;object-fit:contain;padding:12px}
-.cta-qr .label{
-  position:absolute;bottom:8px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:8px;letter-spacing:.3em;color:var(--faint);text-transform:uppercase;
-}
 
-footer{
-  padding:28px 6vw;display:flex;justify-content:space-between;
-  border-top:1px solid var(--line);
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px;letter-spacing:.26em;color:var(--faint);text-transform:uppercase;
-}
+footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255,.06);font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.08em;color:var(--text-4)}
 
-/* ================================================================
-   响应式
-   ================================================================ */
+/* ===== 响应式 ===== */
 @media(max-width:1024px){
-  .skills-area{grid-template-columns:1fr}
-  .about-area{grid-template-columns:1fr;gap:40px}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .project-info-grid{grid-template-columns:1fr;gap:24px}
+  .about-grid{grid-template-columns:1fr;gap:32px}
 }
 @media(max-width:900px){
-  nav{padding:16px 24px} nav.scrolled{padding:12px 24px} nav .links{display:none}
-  .hero{padding:110px 24px 80px;flex-direction:column;align-items:flex-start}
-  .hero-left{max-width:100%}
-  .hero-right{width:100%;margin-top:48px;justify-content:flex-start}
-  .hero-photo-wrap{max-width:280px}
-  .hero h1{font-size:clamp(80px,22vw,140px)}
-  .stats-inner{grid-template-columns:1fr 1fr}
-  .stat-item{border-right:none;border-bottom:1px solid var(--line)}
-  .tl-track{left:20px}
-  .tl-item{grid-template-columns:1fr;gap:12px;padding-left:48px}
-  .tl-left{text-align:left} .tl-node{left:13px}
-  .project-row{grid-template-columns:1fr}
-  .project-row.flip{direction:ltr}
-  .project-visual{min-height:260px} .project-body{padding:32px 24px}
-  .cert-grid{grid-template-columns:1fr 1fr;gap:12px}
-  .cert-card{padding:20px 16px} .cert-card .cname{font-size:14px}
-  .portfolio-grid{grid-template-columns:1fr}
-  .pf-card:nth-child(1),.pf-card:nth-child(4){grid-column:span 1}
-  .wrap{padding:10vh 24px} .sec-hd .en{display:none} .sec-hd .idx{font-size:36px}
-  .cta{padding:12vh 24px} .cta h2{font-size:clamp(28px,9vw,52px)}
-  .marquee-track span{font-size:28px}
+  nav .nav-links{display:none} .menu-toggle{display:block} nav .nav-cta{display:none}
+  .section,.exp-section,.projects-section,.video-section,.skills-section,.certs-section,.portfolio-section,.about-section{padding:100px 24px}
+  .stats-section{padding:60px 24px} .cta-section{padding:120px 24px} .hero{padding:100px 24px 60px}
+  .hero h1{font-size:clamp(40px,10vw,80px)}
+  .features-grid{grid-template-columns:1fr} .stats-grid{grid-template-columns:1fr 1fr}
+  .exp-timeline::before{left:8px} .exp-entry{grid-template-columns:1fr;gap:12px;padding-left:36px}
+  .exp-date{text-align:left} .exp-node{left:2px} .exp-content{padding:24px 20px}
+  .project-hero{aspect-ratio:16/9} .video-grid{grid-template-columns:1fr} .skill-cats{grid-template-columns:1fr}
+  .certs-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .showcase{height:clamp(320px,50vh,500px)}
+  .showcase-item{width:72%;height:88%;top:6%}
+  .showcase-item.pos-left{transform:translateX(-135%) translateZ(-250px) rotateY(30deg) scale(.78)}
+  .showcase-item.pos-right{transform:translateX(35%) translateZ(-250px) rotateY(-30deg) scale(.78)}
+  .showcase-item.pos-far-left,.showcase-item.pos-far-right{opacity:0}
+  .sc-btn{width:42px;height:42px;font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
-  [data-reveal]{opacity:1;transform:none}
-  .manifesto-text .line span{transform:none}
-}
-@media print{
-  nav,#scroll-bar,#pixel-canvas,.scroll-ind,.marquee{display:none}
-  body{background:#fff;color:#000}
-  [data-reveal]{opacity:1;transform:none}
-}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}[data-reveal]{opacity:1;transform:none}}
+@media print{nav,.hero-bg,.scroll-hint{display:none}body{background:#fff;color:#000}[data-reveal]{opacity:1;transform:none}}
 </style>
 </head>
 
 <body>
 
-<!-- 像素格画布 -->
-<canvas id="pixel-canvas"></canvas>
-
-<!-- 滚动进度 -->
-<div id="scroll-bar"></div>
-
-<!-- 导航 -->
-<nav id="main-nav">
-  <a class="logo" href="#top"><span class="dot"></span>雷雨</a>
-  <ul class="links">
-    <li><a href="#experience">经历</a></li>
-    <li><a href="#projects">项目</a></li>
-    <li><a href="#skills">技能</a></li>
-    <li><a href="#certs">证书</a></li>
-    <li><a href="#works">作品</a></li>
-    <li><a href="#contact">联系</a></li>
-  </ul>
+<!-- ============================== 导航 ============================== -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#hero">雷雨 · Portfolio</a>
+    <div class="nav-links">
+      <a href="#features">能力</a>
+      <a href="#experience">经历</a>
+      <a href="#projects">项目</a>
+      <a href="#videos">视频</a>
+      <a href="#skills">技能</a>
+      <a href="#works">作品</a>
+      <a href="#about">关于</a>
+    </div>
+    <a href="#contact" class="nav-cta">联系我</a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('mobile-show')">☰</button>
+  </div>
 </nav>
 
 <!-- ============================== HERO ============================== -->
-<header class="hero" id="top">
+<header class="hero" id="hero">
   <div class="hero-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="grid"></div>
+    <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+    <div class="stars"></div>
   </div>
-
-  <div class="hero-inner">
-    <div class="hero-left">
-      <div class="hero-tag">
-        <span class="pulse"></span>
-        PERSONAL PORTFOLIO · 2026
-      </div>
-      <h1><span class="char">雷</span><span class="char">雨</span></h1>
-      <div class="hero-role">技术美术 · 次世代 3D 建模师</div>
-      <div class="hero-sub">Technical Artist / 3D Modeling Artist</div>
-      <div class="hero-line"></div>
-      <div class="hero-pills">
-        <a href="tel:16692297198" class="pill"><span class="lb">TEL</span>166-9229-7198</a>
-        <a href="mailto:ly987107661@163.com" class="pill"><span class="lb">MAIL</span>ly987107661@163.com</a>
-        <span class="pill"><span class="lb">STATUS</span>在职 · 一个月内到岗</span>
-      </div>
-    </div>
-    <div class="hero-right">
-      <div class="hero-photo-wrap" id="heroPhoto">
-        <div class="ring"></div>
-        <div class="hero-photo"><img src="hero.jpg" alt="雷雨"></div>
-      </div>
+  <div class="hero-content">
+    <div class="hero-tag"><span class="dot"></span>PERSONAL PORTFOLIO · 2026</div>
+    <h1>让创意<span class="bg-grad">可见</span></h1>
+    <div class="hero-sub">技术美术 · 次世代 3D 建模师</div>
+    <div class="hero-en">Technical Artist / 3D Modeling Artist</div>
+    <div class="hero-desc">七年间从广告视觉走到技术美术，用模型、材质与实时渲染，把想法变成看得见的世界</div>
+    <div class="hero-btns">
+      <a href="#works" class="btn btn-primary">查看作品</a>
+      <a href="#contact" class="btn btn-secondary">立即联系</a>
     </div>
   </div>
-
-  <div class="scroll-ind">
-    <div class="txt">Scroll</div>
-    <div class="track"></div>
-  </div>
+  <div class="scroll-hint"><div class="txt">Scroll</div><div class="line"></div></div>
 </header>
 
 <!-- ============================== 数据条 ============================== -->
-<div class="stats-bar">
-  <div class="stats-inner">
-    <div class="stat-item" data-reveal>
-      <div class="num"><span class="counter" data-target="7">0</span><span class="suffix">+</span></div>
-      <div class="label">Years Experience</div>
-    </div>
-    <div class="stat-item" data-reveal style="--d:.1s">
-      <div class="num"><span class="counter" data-target="9">0</span></div>
-      <div class="label">ACAA Certifications</div>
-    </div>
-    <div class="stat-item" data-reveal style="--d:.2s">
-      <div class="num"><span class="counter" data-target="12">0</span><span class="suffix">+</span></div>
-      <div class="label">Software Tools</div>
-    </div>
-    <div class="stat-item" data-reveal style="--d:.3s">
-      <div class="num"><span class="counter" data-target="5">0</span></div>
-      <div class="label">Major Projects</div>
-    </div>
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item" data-reveal><div class="num c1"><span class="counter" data-target="7">0</span><span class="sfx">+</span></div><div class="lbl">Years Experience</div></div>
+    <div class="stat-item" data-reveal style="--d:.1s"><div class="num c2"><span class="counter" data-target="9">0</span></div><div class="lbl">ACAA Certifications</div></div>
+    <div class="stat-item" data-reveal style="--d:.2s"><div class="num c3"><span class="counter" data-target="12">0</span><span class="sfx">+</span></div><div class="lbl">Software Tools</div></div>
+    <div class="stat-item" data-reveal style="--d:.3s"><div class="num c1"><span class="counter" data-target="5">0</span></div><div class="lbl">Major Projects</div></div>
   </div>
 </div>
 
-<!-- ============================== 宣言 ============================== -->
-<div class="manifesto">
-  <div>
-    <div class="manifesto-text" id="manifestoText">
-      <div class="line"><span style="--d:.0s">七年间，从<em>广告视觉</em>走到</span></div>
-      <div class="line"><span style="--d:.15s"><em>技术美术</em>的深处——</span></div>
-      <div class="line"><span style="--d:.3s">用模型、材质与实时渲染，</span></div>
-      <div class="line"><span style="--d:.45s">把想象变成<em>看得见</em>的世界。</span></div>
+<!-- ============================== 核心能力 ============================== -->
+<section class="features-section" id="features">
+  <div class="section" style="padding:0">
+    <div class="section-label" style="color:var(--blue)" data-reveal="fade">CORE STRENGTHS</div>
+    <div class="section-title" data-reveal>核心能力</div>
+    <div class="section-desc" data-reveal style="--d:.1s">从资产管线到引擎表现，从传统建模到 AI 探索，覆盖三维制作全链路</div>
+    <div class="features-grid">
+      <div class="feature-item" data-reveal><div class="feature-icon fi-1">🎯</div><h3>全流程三维资产</h3><p>从建模、雕刻、UV、材质到引擎表现的完整管线能力，独立完成硬表面、场景、道具等多品类资产制作。</p></div>
+      <div class="feature-item" data-reveal style="--d:.12s"><div class="feature-icon fi-2">🥽</div><h3>VR / 实时渲染</h3><p>主导 PicoVR 沉浸式看房原型搭建，熟悉 UE4 / Unity 引擎，具备 VR 项目开发与实时渲染实践经验。</p></div>
+      <div class="feature-item" data-reveal style="--d:.24s"><div class="feature-icon fi-3">🤖</div><h3>AI 建模探索</h3><p>主动引入混元 3D、Tripo 等 AI 建模工具融入生产管线，持续探索新技术对三维资产制作效率的提升。</p></div>
     </div>
-    <div class="manifesto-sub">From graphic design to technical art — modeling · texturing · realtime</div>
   </div>
-</div>
+</section>
 
-<!-- ============================== 01 工作经历 ============================== -->
-<section class="wrap" id="experience">
-  <div class="sec-hd" data-reveal="fade">
-    <div class="idx">01</div><h2>工作经历</h2><div class="en">Experience</div>
+<!-- ============================== 工作经历 ============================== -->
+<section class="exp-section" id="experience">
+  <div class="section" style="padding:0">
+    <div class="section-label" style="color:var(--blue)" data-reveal="fade">EXPERIENCE</div>
+    <div class="section-title" data-reveal>工作经历</div>
+    <div class="section-desc" data-reveal style="--d:.1s">从广告设计到技术美术，七年的持续深耕</div>
   </div>
-  <div class="timeline" id="timeline">
-    <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
-
-    <div class="tl-item" data-reveal>
-      <div class="tl-node"></div>
-      <div class="tl-left">
-        <div class="date">2021.01 — 至今</div>
-        <div class="badge">Now</div>
-      </div>
-      <div class="tl-right">
-        <div class="co">中科铭天<span class="sep">—</span>贝壳找房<span class="tag">外派</span></div>
-        <div class="role">Technical Artist</div>
+  <div class="exp-timeline">
+    <div class="exp-entry" data-reveal>
+      <div class="exp-date">2021.01<br>— 至今</div>
+      <div class="exp-node"></div>
+      <div class="exp-content">
+        <div class="exp-co">中科铭天 — 贝壳找房 <span class="tag">外派</span></div>
+        <div class="exp-role">Technical Artist</div>
         <ul>
           <li>负责家装 BIM 模型库资产建设，涵盖格式转换、效果优化、标准化入库全流程；独立完成建模、骨骼绑定、材质贴图与灯光调试。</li>
           <li>主导 PicoVR 沉浸式看房项目原型搭建，参与绿幕实时合成视频项目，具备 VR 开发与视频制作实践经验。</li>
@@ -946,16 +484,12 @@ footer{
         </ul>
       </div>
     </div>
-
-    <div class="tl-item" data-reveal>
-      <div class="tl-node"></div>
-      <div class="tl-left">
-        <div class="date">2019.02 — 2020.11</div>
-        <div class="badge dim">Past</div>
-      </div>
-      <div class="tl-right">
-        <div class="co">华睿（正大）庆典广告</div>
-        <div class="role">Graphic Designer</div>
+    <div class="exp-entry" data-reveal>
+      <div class="exp-date">2019.02<br>— 2020.11</div>
+      <div class="exp-node"></div>
+      <div class="exp-content">
+        <div class="exp-co">华睿（正大）庆典广告</div>
+        <div class="exp-role">Graphic Designer</div>
         <ul>
           <li>负责广告视觉设计与海报制作，根据客户需求完成物料延展与落地执行。</li>
           <li>部分项目涉及展架效果图制作，使用三维软件搭建简易模型并渲染出图。</li>
@@ -966,490 +500,386 @@ footer{
   </div>
 </section>
 
-<!-- ============================== 02 项目经历 ============================== -->
-<section class="wrap" id="projects">
-  <div class="sec-deco" style="right:-2vw;top:5vh">02</div>
-  <div class="sec-hd" data-reveal="fade">
-    <div class="idx">02</div><h2>项目经历</h2><div class="en">Projects</div>
+<!-- ============================== 项目经历 ============================== -->
+<section class="projects-section" id="projects">
+  <div class="section" style="padding:0">
+    <div class="section-label" style="color:var(--blue)" data-reveal="fade">PROJECTS</div>
+    <div class="section-title" data-reveal>项目经历</div>
+    <div class="section-desc" data-reveal style="--d:.1s">在贝壳找房参与的核心项目</div>
   </div>
-
-  <div class="project-row" data-reveal>
-    <div class="project-visual">
-      <div class="placeholder pv-1">Project 01 · Visual</div>
-    </div>
-    <div class="project-body">
-      <div class="num">PROJECT 01</div>
-      <h3>家装 BIM 模型库建设</h3>
-      <div class="sub">Asset Pipeline / BIM Library</div>
-      <ul>
+  <div class="project-block" data-reveal>
+    <div class="project-hero"><div class="ph ph-1">Project 01 · Visual</div></div>
+    <div class="project-info-grid">
+      <div class="project-meta">
+        <div class="p-num">PROJECT 01</div>
+        <h3>家装 BIM 模型库建设</h3>
+        <div class="p-sub">Asset Pipeline / BIM Library</div>
+        <div class="p-tags"><span>3ds Max</span><span>UE4</span><span>Photoshop</span><span>骨骼绑定</span><span>CAD</span></div>
+      </div>
+      <div class="project-detail"><ul>
         <li>负责家装 BIM 模型库的全流程资产建设，对外部下载及商家源文件进行格式转换、模型优化与效果调整</li>
         <li>建立标准化入库流程，确保模型精度、贴图规格与命名规则统一</li>
         <li>商品类模型由零手动建模完成，独立完成建模、UV 拆分、贴图制作</li>
         <li>使用 Photoshop 制作铺贴类与材质类贴图，优先采用商家源文件二次加工</li>
         <li>在公司自研 UE4 软件中完成灯具类模型的灯光布置与效果调试</li>
-      </ul>
-      <div class="project-tags">
-        <span>3ds Max</span><span>UE4</span><span>Photoshop</span><span>骨骼绑定</span><span>CAD</span>
-      </div>
+      </ul></div>
     </div>
   </div>
-
-  <div class="project-row flip" data-reveal>
-    <div class="project-visual">
-      <div class="placeholder pv-2">Project 02 · Visual</div>
-    </div>
-    <div class="project-body">
-      <div class="num">PROJECT 02</div>
-      <h3>PicoVR 沉浸式看房原型</h3>
-      <div class="sub">VR Prototype / PicoVR</div>
-      <ul>
+  <div class="project-block" data-reveal>
+    <div class="project-hero"><div class="ph ph-2">Project 02 · Visual</div></div>
+    <div class="project-info-grid">
+      <div class="project-meta">
+        <div class="p-num">PROJECT 02</div>
+        <h3>PicoVR 沉浸式看房原型</h3>
+        <div class="p-sub">VR Prototype / PicoVR</div>
+        <div class="p-tags"><span>UE4</span><span>PicoVR</span><span>交互设计</span><span>场景搭建</span></div>
+      </div>
+      <div class="project-detail"><ul>
         <li>主导 VR 项目原型搭建，独立完成 UE4 场景搭建与三维模型导入</li>
         <li>实现手势交互功能——手拿起花瓶等物品的抓取体验</li>
         <li>搭建第一人称视角户型漫游场景，支持自由行走浏览</li>
         <li>打包至 PicoVR 头显设备进行实机调试与体验优化</li>
         <li>在公司内部技术交流会上进行项目展示与分享</li>
-      </ul>
-      <div class="project-tags">
-        <span>UE4</span><span>PicoVR</span><span>交互设计</span><span>场景搭建</span>
-      </div>
+      </ul></div>
     </div>
   </div>
-
-  <div class="project-row" data-reveal>
-    <div class="project-visual">
-      <div class="placeholder pv-3">Project 03 · Visual</div>
-    </div>
-    <div class="project-body">
-      <div class="num">PROJECT 03</div>
-      <h3>绿幕实时合成视频项目</h3>
-      <div class="sub">Green Screen / Realtime Compositing</div>
-      <ul>
+  <div class="project-block" data-reveal>
+    <div class="project-hero"><div class="ph ph-3">Project 03 · Visual</div></div>
+    <div class="project-info-grid">
+      <div class="project-meta">
+        <div class="p-num">PROJECT 03</div>
+        <h3>绿幕实时合成视频项目</h3>
+        <div class="p-sub">Green Screen / Realtime Compositing</div>
+        <div class="p-tags"><span>UE4</span><span>绿幕拍摄</span><span>Premiere</span></div>
+      </div>
+      <div class="project-detail"><ul>
         <li>与组长协作搭建绿幕拍摄场景，前往公司租赁场地完成现场布景</li>
         <li>负责绿幕视频拍摄工作，把控拍摄质量</li>
         <li>收集视频素材（音频特效、视频特效），完成初剪</li>
         <li>配合组长将素材导入 UE4 项目完成实时合成，协作完成最终视频输出</li>
-      </ul>
-      <div class="project-tags">
-        <span>UE4</span><span>绿幕拍摄</span><span>Premiere</span><span>素材制作</span>
-      </div>
+      </ul></div>
     </div>
   </div>
-
-  <div class="project-row flip" data-reveal>
-    <div class="project-visual">
-      <div class="placeholder pv-4">Project 04 · Visual</div>
-    </div>
-    <div class="project-body">
-      <div class="num">PROJECT 04</div>
-      <h3>AI 建模技术探索与质量管控</h3>
-      <div class="sub">AI Modeling / QA Management</div>
-      <ul>
+  <div class="project-block" data-reveal>
+    <div class="project-hero"><div class="ph ph-4">Project 04 · Visual</div></div>
+    <div class="project-info-grid">
+      <div class="project-meta">
+        <div class="p-num">PROJECT 04</div>
+        <h3>AI 建模技术探索与质量管控</h3>
+        <div class="p-sub">AI Modeling / QA Management</div>
+        <div class="p-tags"><span>混元 3D</span><span>Tripo</span><span>质量审核</span></div>
+      </div>
+      <div class="project-detail"><ul>
         <li>调研并实操 AI 建模工具（混元 3D、Tripo），评估其在生产管线中的应用价值</li>
         <li>将 AI 建模融入日常工作流，辅助提升资产产出效率</li>
         <li>现负责外包团队产出模型的审核入库，制定质量标准并对不合格模型提出修改反馈</li>
-      </ul>
-      <div class="project-tags">
-        <span>混元 3D</span><span>Tripo</span><span>质量审核</span><span>外包管理</span>
-      </div>
+      </ul></div>
     </div>
   </div>
 </section>
 
-<!-- ============================== 03 技能 ============================== -->
-<section class="wrap" id="skills">
-  <div class="sec-hd" data-reveal="fade">
-    <div class="idx">03</div><h2>专业技能</h2><div class="en">Expertise</div>
+<!-- ============================== 视频展示 ============================== -->
+<section class="video-section" id="videos">
+  <div class="section" style="padding:0">
+    <div class="section-label" style="color:var(--blue)" data-reveal="fade">SHOWREEL</div>
+    <div class="section-title" data-reveal>视频演示</div>
+    <div class="section-desc" data-reveal style="--d:.1s">项目演示与作品混剪，动态呈现三维制作能力</div>
   </div>
-
-  <div class="skills-area" id="skillsArea">
-    <div>
-      <div class="skill-cat">
-        <h3>三维建模</h3><div class="cat-en">3D Modeling</div>
-        <div class="skill-item"><div class="top"><div class="name">3ds Max</div><div class="lvl">精通</div></div><div class="bar"><div class="fill" style="--w:95%"></div></div></div>
-        <div class="skill-item"><div class="top"><div class="name">ZBrush</div><div class="lvl">精通</div></div><div class="bar"><div class="fill" style="--w:90%"></div></div></div>
-        <div class="skill-item"><div class="top"><div class="name">TopoGun</div><div class="lvl">熟练</div></div><div class="bar"><div class="fill" style="--w:80%"></div></div></div>
-        <div class="skill-item"><div class="top"><div class="name">Maya</div><div class="lvl">基础</div></div><div class="bar"><div class="fill" style="--w:55%"></div></div></div>
-      </div>
-      <div class="skill-cat" style="margin-top:48px">
-        <h3>材质贴图</h3><div class="cat-en">Texturing</div>
-        <div class="skill-item"><div class="top"><div class="name">Substance Painter</div><div class="lvl">精通</div></div><div class="bar"><div class="fill" style="--w:92%"></div></div></div>
-        <div class="skill-item"><div class="top"><div class="name">BodyPaint 3D</div><div class="lvl">熟练</div></div><div class="bar"><div class="fill" style="--w:82%"></div></div></div>
-        <div class="skill-item"><div class="top"><div class="name">Photoshop</div><div class="lvl">精通</div></div><div class="bar"><div class="fill" style="--w:95%"></div></div></div>
-      </div>
+  <div class="video-main" data-reveal>
+    <div class="video-frame">
+      <iframe src="https://player.bilibili.com/player.html?bvid=你的BV号&page=1&autoplay=0&danmaku=0" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
     </div>
-    <div>
-      <div class="skill-cat">
-        <h3>引擎渲染</h3><div class="cat-en">Engine / Realtime</div>
-        <div class="skill-item"><div class="top"><div class="name">UE4 / UE5</div><div class="lvl">熟练</div></div><div class="bar"><div class="fill" style="--w:85%"></div></div></div>
-        <div class="skill-item"><div class="top"><div class="name">Unity</div><div class="lvl">熟练</div></div><div class="bar"><div class="fill" style="--w:80%"></div></div></div>
-        <div class="skill-item"><div class="top"><div class="name">Marmoset Toolbag</div><div class="lvl">熟练</div></div><div class="bar"><div class="fill" style="--w:82%"></div></div></div>
-      </div>
-      <div class="skill-cat" style="margin-top:48px">
-        <h3>视频 · AI</h3><div class="cat-en">Video / AI</div>
-        <div class="skill-item"><div class="top"><div class="name">Premiere</div><div class="lvl">基础</div></div><div class="bar"><div class="fill" style="--w:55%"></div></div></div>
-        <div class="skill-item"><div class="top"><div class="name">混元 3D</div><div class="lvl">了解</div></div><div class="bar"><div class="fill" style="--w:40%"></div></div></div>
-        <div class="skill-item"><div class="top"><div class="name">Tripo</div><div class="lvl">了解</div></div><div class="bar"><div class="fill" style="--w:40%"></div></div></div>
-      </div>
-    </div>
+    <div class="video-caption"><h3>作品集 Showreel</h3><p>精选三维作品混剪 · 建模 / 材质 / 渲染 / 引擎表现</p></div>
   </div>
-
-  <div class="tools-cloud" data-reveal>
-    <div class="tool"><b>3ds Max</b>精通</div><div class="tool"><b>ZBrush</b>精通</div>
-    <div class="tool"><b>Substance Painter</b>精通</div><div class="tool"><b>Photoshop</b>精通</div>
-    <div class="tool"><b>Marmoset</b>熟练</div><div class="tool"><b>BodyPaint 3D</b>熟练</div>
-    <div class="tool"><b>TopoGun</b>熟练</div><div class="tool"><b>UE4 / Unity</b>熟练</div>
-    <div class="tool"><b>Maya</b>基础</div><div class="tool"><b>Premiere</b>基础</div>
-    <div class="tool"><b>混元 3D</b>了解</div><div class="tool"><b>Tripo</b>了解</div>
-  </div>
-</section>
-
-<!-- ============================== 04 证书 ============================== -->
-<section class="wrap" id="certs">
-  <div class="sec-deco" style="left:-3vw;top:2vh">04</div>
-  <div class="sec-hd" data-reveal="fade">
-    <div class="idx">04</div><h2>职业证书</h2><div class="en">Certifications</div>
-  </div>
-  <div class="cert-grid">
-    <div class="cert-card" data-reveal style="--d:.0s"><div class="cno">No.01</div><div class="cname">数字图像设计师</div><div class="corg">ACAA</div><div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
-    <div class="cert-card" data-reveal style="--d:.06s"><div class="cno">No.02</div><div class="cname">三维模型师</div><div class="corg">ACAA</div><div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
-    <div class="cert-card" data-reveal style="--d:.12s"><div class="cno">No.03</div><div class="cname">模型雕刻师</div><div class="corg">ACAA</div><div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
-    <div class="cert-card" data-reveal style="--d:.18s"><div class="cno">No.04</div><div class="cname">场景设计师</div><div class="corg">ACAA</div><div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
-    <div class="cert-card" data-reveal style="--d:.24s"><div class="cno">No.05</div><div class="cname">三维动画师</div><div class="corg">ACAA</div><div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
-    <div class="cert-card" data-reveal style="--d:.3s"><div class="cno">No.06</div><div class="cname">特效设计师</div><div class="corg">ACAA</div><div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
-    <div class="cert-card" data-reveal style="--d:.36s"><div class="cno">No.07</div><div class="cname">实时渲染工程师</div><div class="corg">ACAA</div><div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
-    <div class="cert-card" data-reveal style="--d:.42s"><div class="cno">No.08</div><div class="cname">VR 设计师</div><div class="corg">ACAA</div><div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
-    <div class="cert-card" data-reveal style="--d:.48s"><div class="cno">No.09</div><div class="cname">AR 设计师</div><div class="corg">ACAA</div><div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
-  </div>
-  <div class="cert-sum" data-reveal>ACAA 全系列认证 · <b>覆盖建模、雕刻、动画、特效、实时渲染与 VR / AR 全流程</b></div>
-</section>
-
-<!-- ============================== 05 作品 ============================== -->
-<section class="wrap" id="works">
-  <div class="sec-hd" data-reveal="fade">
-    <div class="idx">05</div><h2>作品展示</h2><div class="en">Portfolio</div>
-  </div>
-  <div class="portfolio-grid">
-    <div class="pf-card" data-reveal>
-      <div class="spot"></div>
-      <img src="works/01.png" alt="古融剑">
-      <div class="info"><div class="t">手绘道具模型 · 古融剑</div><div class="s">3D MAX / PS</div></div>
+  <div class="video-grid">
+    <div class="video-item" data-reveal>
+      <div class="video-frame"><iframe src="https://player.bilibili.com/player.html?bvid=你的BV号&page=1&autoplay=0&danmaku=0" scrolling="no" frameborder="0" allowfullscreen="true"></iframe></div>
+      <div class="video-caption"><h3>PicoVR 看房演示</h3><p>UE4 场景 · 手势交互 · 漫游</p></div>
     </div>
-    <div class="pf-card" data-reveal style="--d:.1s">
-      <div class="spot"></div>
-      <img src="works/02.png" alt="复古摩托">
-      <div class="info"><div class="t">次世代模型 · 复古摩托</div><div class="s">MAX / SP / 八猴</div></div>
-    </div>
-    <div class="pf-card" data-reveal style="--d:.2s">
-      <div class="spot"></div>
-      <img src="works/03.png" alt="战场火炮">
-      <div class="info"><div class="t">次世代模型 · 战场火炮</div><div class="s">MAX / SP / UE4</div></div>
-    </div>
-    <div class="pf-card" data-reveal style="--d:.3s">
-      <div class="spot"></div>
-      <img src="works/05.png" alt="武道场">
-      <div class="info"><div class="t">手绘古建模型 · 武道场</div><div class="s">MAX / BodyPaint / Unity</div></div>
-    </div>
-    <div class="pf-card" data-reveal style="--d:.4s">
-      <div class="spot"></div>
-      <img src="works/04.png" alt="骷髅战斧">
-      <div class="info"><div class="t">次世代模型 · 骷髅战斧</div><div class="s">ZBrush / SP</div></div>
+    <div class="video-item" data-reveal style="--d:.12s">
+      <div class="video-frame"><iframe src="https://player.bilibili.com/player.html?bvid=你的BV号&page=1&autoplay=0&danmaku=0" scrolling="no" frameborder="0" allowfullscreen="true"></iframe></div>
+      <div class="video-caption"><h3>绿幕合成项目</h3><p>场景搭建 · 拍摄 · UE4 合成</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============================== 跑马灯 ============================== -->
-<div class="marquee">
-  <div class="marquee-track">
-    <span>3D MODELING</span><span>◆</span>
-    <span>NEXT-GEN PBR</span><span>◆</span>
-    <span>REALTIME RENDER</span><span>◆</span>
-    <span>VR / AR</span><span>◆</span>
-    <span>TECHNICAL ART</span><span>◆</span>
-    <span>AI MODELING</span><span>◆</span>
-    <span>3D MODELING</span><span>◆</span>
-    <span>NEXT-GEN PBR</span><span>◆</span>
-    <span>REALTIME RENDER</span><span>◆</span>
-    <span>VR / AR</span><span>◆</span>
-    <span>TECHNICAL ART</span><span>◆</span>
-    <span>AI MODELING</span><span>◆</span>
+<!-- ============================== 技能 ============================== -->
+<section class="skills-section" id="skills">
+  <div class="section" style="padding:0">
+    <div class="section-label" style="color:var(--blue)" data-reveal="fade">EXPERTISE</div>
+    <div class="section-title" data-reveal>专业技能</div>
+    <div class="section-desc" data-reveal style="--d:.1s">覆盖建模、材质、引擎、视频与 AI 的完整技术栈</div>
   </div>
-</div>
+  <div class="skills-wrap" id="skillsWrap">
+    <div class="skill-cats">
+      <div class="skill-panel">
+        <h4>三维建模</h4>
+        <div class="skill-row"><div class="top"><div class="name">3ds Max</div><div class="lvl">精通</div></div><div class="skill-bar"><div class="fill" style="--w:95%"></div></div></div>
+        <div class="skill-row"><div class="top"><div class="name">ZBrush</div><div class="lvl">精通</div></div><div class="skill-bar"><div class="fill" style="--w:90%"></div></div></div>
+        <div class="skill-row"><div class="top"><div class="name">TopoGun</div><div class="lvl">熟练</div></div><div class="skill-bar"><div class="fill" style="--w:80%"></div></div></div>
+        <div class="skill-row"><div class="top"><div class="name">Maya</div><div class="lvl">基础</div></div><div class="skill-bar"><div class="fill" style="--w:55%"></div></div></div>
+      </div>
+      <div class="skill-panel">
+        <h4>材质贴图</h4>
+        <div class="skill-row"><div class="top"><div class="name">Substance Painter</div><div class="lvl">精通</div></div><div class="skill-bar"><div class="fill" style="--w:92%"></div></div></div>
+        <div class="skill-row"><div class="top"><div class="name">Photoshop</div><div class="lvl">精通</div></div><div class="skill-bar"><div class="fill" style="--w:95%"></div></div></div>
+        <div class="skill-row"><div class="top"><div class="name">BodyPaint 3D</div><div class="lvl">熟练</div></div><div class="skill-bar"><div class="fill" style="--w:82%"></div></div></div>
+      </div>
+      <div class="skill-panel">
+        <h4>引擎渲染</h4>
+        <div class="skill-row"><div class="top"><div class="name">UE4 / UE5</div><div class="lvl">熟练</div></div><div class="skill-bar"><div class="fill" style="--w:85%"></div></div></div>
+        <div class="skill-row"><div class="top"><div class="name">Unity</div><div class="lvl">熟练</div></div><div class="skill-bar"><div class="fill" style="--w:80%"></div></div></div>
+        <div class="skill-row"><div class="top"><div class="name">Marmoset Toolbag</div><div class="lvl">熟练</div></div><div class="skill-bar"><div class="fill" style="--w:82%"></div></div></div>
+      </div>
+      <div class="skill-panel">
+        <h4>视频 · AI</h4>
+        <div class="skill-row"><div class="top"><div class="name">Premiere</div><div class="lvl">基础</div></div><div class="skill-bar"><div class="fill" style="--w:55%"></div></div></div>
+        <div class="skill-row"><div class="top"><div class="name">混元 3D</div><div class="lvl">了解</div></div><div class="skill-bar"><div class="fill" style="--w:40%"></div></div></div>
+        <div class="skill-row"><div class="top"><div class="name">Tripo</div><div class="lvl">了解</div></div><div class="skill-bar"><div class="fill" style="--w:40%"></div></div></div>
+      </div>
+    </div>
+    <div class="tools-tags" data-reveal>
+      <div class="tag"><b>3ds Max</b>精通</div><div class="tag"><b>ZBrush</b>精通</div>
+      <div class="tag"><b>Substance Painter</b>精通</div><div class="tag"><b>Photoshop</b>精通</div>
+      <div class="tag"><b>Marmoset</b>熟练</div><div class="tag"><b>BodyPaint 3D</b>熟练</div>
+      <div class="tag"><b>TopoGun</b>熟练</div><div class="tag"><b>UE4 / Unity</b>熟练</div>
+      <div class="tag"><b>Maya</b>基础</div><div class="tag"><b>Premiere</b>基础</div>
+      <div class="tag"><b>混元 3D</b>了解</div><div class="tag"><b>Tripo</b>了解</div>
+    </div>
+  </div>
+</section>
 
-<!-- ============================== 06 自我评价 ============================== -->
-<section class="wrap" id="about">
-  <div class="sec-hd" data-reveal="fade">
-    <div class="idx">06</div><h2>自我评价</h2><div class="en">About</div>
+<!-- ============================== 证书 ============================== -->
+<section class="certs-section" id="certs">
+  <div class="section" style="padding:0">
+    <div class="section-label" style="color:var(--blue)" data-reveal="fade">CERTIFICATIONS</div>
+    <div class="section-title" data-reveal>职业证书</div>
+    <div class="section-desc" data-reveal style="--d:.1s">ACAA 全系列认证，覆盖三维全流程</div>
   </div>
-  <div class="about-area">
+  <div class="certs-grid">
+    <div class="cert-card" data-reveal><div class="c-no">No.01</div><div class="c-name">数字图像设计师</div><div class="c-org">ACAA</div></div>
+    <div class="cert-card" data-reveal style="--d:.06s"><div class="c-no">No.02</div><div class="c-name">三维模型师</div><div class="c-org">ACAA</div></div>
+    <div class="cert-card" data-reveal style="--d:.12s"><div class="c-no">No.03</div><div class="c-name">模型雕刻师</div><div class="c-org">ACAA</div></div>
+    <div class="cert-card" data-reveal style="--d:.18s"><div class="c-no">No.04</div><div class="c-name">场景设计师</div><div class="c-org">ACAA</div></div>
+    <div class="cert-card" data-reveal style="--d:.24s"><div class="c-no">No.05</div><div class="c-name">三维动画师</div><div class="c-org">ACAA</div></div>
+    <div class="cert-card" data-reveal style="--d:.3s"><div class="c-no">No.06</div><div class="c-name">特效设计师</div><div class="c-org">ACAA</div></div>
+    <div class="cert-card" data-reveal style="--d:.36s"><div class="c-no">No.07</div><div class="c-name">实时渲染工程师</div><div class="c-org">ACAA</div></div>
+    <div class="cert-card" data-reveal style="--d:.42s"><div class="c-no">No.08</div><div class="c-name">VR 设计师</div><div class="c-org">ACAA</div></div>
+    <div class="cert-card" data-reveal style="--d:.48s"><div class="c-no">No.09</div><div class="c-name">AR 设计师</div><div class="c-org">ACAA</div></div>
+  </div>
+</section>
+
+<!-- ============================== 作品 · 3D 轮播画廊 ============================== -->
+<section class="portfolio-section" id="works">
+  <div class="section" style="padding:0">
+    <div class="section-label" style="color:var(--blue)" data-reveal="fade">PORTFOLIO</div>
+    <div class="section-title" data-reveal>作品展示</div>
+    <div class="section-desc" data-reveal style="--d:.1s">精选三维作品，涵盖手绘、次世代与场景制作 · 左右滑动浏览</div>
+  </div>
+
+  <div class="showcase" id="showcase">
+    <div class="showcase-track" id="showcaseTrack">
+      <div class="showcase-item pos-center" data-index="0">
+        <img src="works/01.png" alt="古融剑">
+        <div class="sc-overlay"><div class="sc-title">手绘道具模型 · 古融剑</div><div class="sc-sub">3D MAX / PS</div></div>
+      </div>
+      <div class="showcase-item pos-right" data-index="1">
+        <img src="works/02.png" alt="复古摩托">
+        <div class="sc-overlay"><div class="sc-title">次世代模型 · 复古摩托</div><div class="sc-sub">MAX / SP / 八猴</div></div>
+      </div>
+      <div class="showcase-item pos-far-right" data-index="2">
+        <img src="works/03.png" alt="战场火炮">
+        <div class="sc-overlay"><div class="sc-title">次世代模型 · 战场火炮</div><div class="sc-sub">MAX / SP / UE4</div></div>
+      </div>
+      <div class="showcase-item pos-far-left" data-index="3">
+        <img src="works/05.png" alt="武道场">
+        <div class="sc-overlay"><div class="sc-title">手绘古建模型 · 武道场</div><div class="sc-sub">MAX / BodyPaint / Unity</div></div>
+      </div>
+      <div class="showcase-item pos-left" data-index="4">
+        <img src="works/04.png" alt="骷髅战斧">
+        <div class="sc-overlay"><div class="sc-title">次世代模型 · 骷髅战斧</div><div class="sc-sub">ZBrush / SP</div></div>
+      </div>
+    </div>
+
+    <div class="showcase-nav">
+      <button class="sc-btn" id="scPrev">‹</button>
+      <div class="sc-dots" id="scDots">
+        <div class="sc-dot active" data-go="0"></div>
+        <div class="sc-dot" data-go="1"></div>
+        <div class="sc-dot" data-go="2"></div>
+        <div class="sc-dot" data-go="3"></div>
+        <div class="sc-dot" data-go="4"></div>
+      </div>
+      <button class="sc-btn" id="scNext">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 关于 ============================== -->
+<section class="about-section" id="about">
+  <div class="section" style="padding:0">
+    <div class="section-label" style="color:var(--blue)" data-reveal="fade">ABOUT</div>
+    <div class="section-title" data-reveal>关于我</div>
+  </div>
+  <div class="about-grid">
     <div class="about-quote" data-reveal>
       <div class="mark">"</div>
-      <p>对 3D 建模与技术美术方向有着持续的热情，做事认真、踏实、负责，具备较强的抗压能力；持有 <b>ACAA 全套九项数字艺术认证</b>，覆盖建模、雕刻、动画、特效、实时渲染与 VR/AR 全流程。在贝壳找房期间从资产管线、建模绑定、材质贴图一路做到 <b>VR 项目原型与 AI 建模探索</b>，既能扎进细节做资产，也能抬头看路试新技术。既有广告设计的视觉功底，也有<b>大型互联网公司的多人协作经验</b>，能适应快节奏迭代。</p>
+      <p>对 3D 建模与技术美术方向有着持续的热情，做事认真、踏实、负责。持有 <b>ACAA 全套九项数字艺术认证</b>，在贝壳找房期间从资产管线、建模绑定、材质贴图一路做到 <b>VR 项目原型与 AI 建模探索</b>，既能扎进细节做资产，也能抬头看路试新技术。有<b>大型互联网公司的多人协作经验</b>，能适应快节奏迭代。</p>
     </div>
-    <div class="about-info" data-reveal style="--d:.2s">
-      <div class="row"><div class="k">Name</div><div class="v">雷雨</div></div>
-      <div class="row"><div class="k">Birth</div><div class="v">1998.05</div></div>
-      <div class="row"><div class="k">School</div><div class="v">安阳工学院 · 动漫设计 · 专科（五年制）</div></div>
-      <div class="row"><div class="k">City</div><div class="v">北京</div></div>
-      <div class="row"><div class="k">Status</div><div class="v">在职 · 一个月内到岗</div></div>
-      <div class="row"><div class="k">Role</div><div class="v">技术美术 / 次世代 3D 建模师</div></div>
-      <div class="row"><div class="k">Strength</div><div class="v">全流程三维资产制作 · VR 原型开发 · AI 建模探索</div></div>
+    <div class="about-info" data-reveal style="--d:.15s">
+      <div class="about-row"><div class="k">Name</div><div class="v">雷雨</div></div>
+      <div class="about-row"><div class="k">Birth</div><div class="v">1998.05</div></div>
+      <div class="about-row"><div class="k">School</div><div class="v">安阳工学院 · 动漫设计</div></div>
+      <div class="about-row"><div class="k">City</div><div class="v">北京</div></div>
+      <div class="about-row"><div class="k">Status</div><div class="v">在职 · 一个月内到岗</div></div>
+      <div class="about-row"><div class="k">Role</div><div class="v">技术美术 / 次世代 3D 建模师</div></div>
+      <div class="about-row"><div class="k">Strength</div><div class="v">全流程三维资产 · VR 原型 · AI 建模</div></div>
     </div>
   </div>
 </section>
 
 <!-- ============================== CTA ============================== -->
-<section class="cta" id="contact">
+<section class="cta-section" id="contact">
+  <div class="bg-glow"></div>
   <div class="tiny" data-reveal="fade">Thank you for your time</div>
   <h2 data-reveal>期待您的<span class="glow">回复</span></h2>
   <div class="sub" data-reveal style="--d:.15s">Looking forward to your reply</div>
-  <div class="divider" data-reveal style="--d:.25s"></div>
-
-  <div class="magnetic-wrap" data-reveal style="--d:.3s">
-    <a href="tel:16692297198" class="mag-btn"><span class="lb">TEL</span>166-9229-7198</a>
-    <a href="mailto:ly987107661@163.com" class="mag-btn"><span class="lb">MAIL</span>ly987107661@163.com</a>
+  <div class="cta-btns" data-reveal style="--d:.25s">
+    <a href="tel:16692297198" class="btn btn-primary">166-9229-7198</a>
+    <a href="mailto:ly987107661@163.com" class="btn btn-secondary">发送邮件</a>
   </div>
-
-  <div class="cta-qr" data-reveal="zoom" style="--d:.4s">
+  <div class="cta-qr" data-reveal style="--d:.35s">
     <img src="qr.png" alt="二维码">
-    <div class="label">Scan Me</div>
   </div>
 </section>
 
 <footer>
-  <div>LEI YU · TECHNICAL ARTIST</div>
-  <div>RESUME — 2026</div>
+  © 2026 雷雨 · Technical Artist. All rights reserved. &nbsp;&nbsp;|&nbsp;&nbsp; leiyu2022.github.io/resume
 </footer>
 
 
-<!-- ================================================================
-   交互引擎
-   ================================================================ -->
+<!-- ============================== 脚本 ============================== -->
 <script>
 (function(){
-  'use strict';
-
-  /* ========== 1. GitHub 式像素格画布（浅灰底 + 密网格 + 小范围） ========== */
-  var canvas=document.getElementById('pixel-canvas');
-  if(canvas&&canvas.getContext){
-    var ctx=canvas.getContext('2d');
-    var GRID=10;            // 格子 10px（密）
-    var COLS=0,ROWS=0;
-    var cells=[];
-    var mouse={x:-9999,y:-9999};
-    var RADIUS=14;          // 鼠标范围 14px（1/10）
-    var colors=[
-      '#2563eb','#06b6d4','#7c3aed','#ec4899',
-      '#f59e0b','#10b981','#3b82f6','#8b5cf6',
-      '#0ea5e9','#f97316','#14b8a6','#e11d48'
-    ];
-
-    function resize(){
-      canvas.width=window.innerWidth;
-      canvas.height=window.innerHeight;
-      COLS=Math.ceil(canvas.width/GRID);
-      ROWS=Math.ceil(canvas.height/GRID);
-      cells=[];
-      for(var r=0;r<ROWS;r++){
-        for(var c=0;c<COLS;c++){
-          cells.push({
-            x:c*GRID,
-            y:r*GRID,
-            color:null,
-            alpha:0
-          });
-        }
-      }
-    }
-
-    function randomColor(){
-      return colors[Math.floor(Math.random()*colors.length)];
-    }
-
-    function draw(){
-      ctx.clearRect(0,0,canvas.width,canvas.height);
-
-      for(var i=0;i<cells.length;i++){
-        var cell=cells[i];
-        var dx=cell.x+GRID/2-mouse.x;
-        var dy=cell.y+GRID/2-mouse.y;
-        var dist=Math.sqrt(dx*dx+dy*dy);
-
-        if(dist<RADIUS){
-          if(!cell.color){
-            cell.color=randomColor();
-          }
-          var targetAlpha=(1-dist/RADIUS)*0.65;
-          cell.alpha+=(targetAlpha-cell.alpha)*0.18;
-        }else{
-          cell.alpha+=(0-cell.alpha)*0.08;
-          if(cell.alpha<0.015)cell.color=null;
-        }
-
-        /* 浅灰底格（永远可见，很淡） */
-        ctx.globalAlpha=0.08;
-        ctx.fillStyle='#c8d6e8';
-        ctx.fillRect(cell.x,cell.y,GRID-1,GRID-1);
-
-        /* 彩色层（鼠标触发） */
-        if(cell.alpha>0.01&&cell.color){
-          ctx.globalAlpha=cell.alpha;
-          ctx.fillStyle=cell.color;
-          ctx.fillRect(cell.x,cell.y,GRID-1,GRID-1);
-        }
-      }
-      ctx.globalAlpha=1;
-      requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('mousemove',function(e){
-      mouse.x=e.clientX;
-      mouse.y=e.clientY;
-    });
-    window.addEventListener('resize',resize);
-    resize();
-    draw();
-  }
-
-  /* ========== 2. 滚动进度 + 导航 ========== */
-  var scrollBar=document.getElementById('scroll-bar');
-  var nav=document.getElementById('main-nav');
-
-  /* ========== 3. IntersectionObserver 显现 ========== */
-  var reveals=document.querySelectorAll('[data-reveal]');
+  // ===== 滚动显现 =====
+  const reveals=document.querySelectorAll('[data-reveal]');
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
-      });
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
     },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
-    reveals.forEach(function(el){io.observe(el)});
+    reveals.forEach(el=>io.observe(el));
 
-    var tio=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')});
+    const tio=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
     },{threshold:.2});
-    document.querySelectorAll('.tl-item').forEach(function(el){tio.observe(el)});
+    document.querySelectorAll('.exp-entry').forEach(el=>tio.observe(el));
 
-    var sio=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
+    const sio=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
         if(e.isIntersecting){
           e.target.classList.add('in');
-          e.target.querySelectorAll('.skill-item .bar .fill').forEach(function(bar,i){
-            setTimeout(function(){bar.style.width=bar.style.getPropertyValue('--w')},i*100);
+          e.target.querySelectorAll('.fill').forEach((bar,i)=>{
+            setTimeout(()=>{bar.style.width=bar.style.getPropertyValue('--w')},i*80);
           });
           sio.unobserve(e.target);
         }
       });
     },{threshold:.15});
-    var skillsArea=document.getElementById('skillsArea');
-    if(skillsArea)sio.observe(skillsArea);
+    const sw=document.getElementById('skillsWrap');
+    if(sw)sio.observe(sw);
 
-    var cio=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
+    const cio=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
         if(e.isIntersecting){
-          var counter=e.target;
-          var target=parseInt(counter.getAttribute('data-target'))||0;
-          var current=0;
-          var step=Math.max(1,Math.floor(target/30));
-          var timer=setInterval(function(){
-            current+=step;
-            if(current>=target){current=target;clearInterval(timer)}
-            counter.textContent=current;
-          },30);
-          cio.unobserve(counter);
+          const el=e.target,target=parseInt(el.dataset.target)||0;
+          let cur=0;const step=Math.max(1,Math.floor(target/30));
+          const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t)}el.textContent=cur},30);
+          cio.unobserve(el);
         }
       });
     },{threshold:.5});
-    document.querySelectorAll('.counter').forEach(function(el){cio.observe(el)});
-
-    var mio=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){e.target.classList.add('in');mio.unobserve(e.target)}
-      });
-    },{threshold:.25});
-    var mt=document.getElementById('manifestoText');
-    if(mt)mio.observe(mt);
+    document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
   }else{
-    reveals.forEach(function(el){el.classList.add('in')});
-    document.querySelectorAll('.tl-item').forEach(function(el){el.classList.add('in')});
-    var sa=document.getElementById('skillsArea');
-    if(sa)sa.classList.add('in');
-    var m2=document.getElementById('manifestoText');
-    if(m2)m2.classList.add('in');
+    reveals.forEach(el=>el.classList.add('in'));
+    document.querySelectorAll('.exp-entry').forEach(el=>el.classList.add('in'));
+    const sw=document.getElementById('skillsWrap');if(sw)sw.classList.add('in');
   }
 
-  /* ========== 4. 滚动统一处理 ========== */
-  var timeline=document.getElementById('timeline'),
-      tlFill=document.getElementById('tlFill'),
-      heroPhoto=document.getElementById('heroPhoto'),
-      heroName=document.querySelector('.hero h1');
-  var ticking=false;
-  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-
-  function onScroll(){
-    var y=window.pageYOffset||document.documentElement.scrollTop;
-    var vh=window.innerHeight;
-
-    if(scrollBar){
-      var docH=document.documentElement.scrollHeight-vh;
-      scrollBar.style.width=(docH>0?(y/docH)*100:0)+'%';
-    }
-    if(nav)nav.classList.toggle('scrolled',y>80);
-    if(heroName){
-      var hp=clamp(y/(vh*.8),0,1);
-      heroName.style.opacity=String(1-hp*.9);
-      heroName.style.transform='translateY('+(hp*-50)+'px)';
-    }
-    if(tlFill&&timeline){
-      var r=timeline.getBoundingClientRect();
-      var p=clamp((vh*.65-r.top)/r.height,0,1);
-      tlFill.style.transform='scaleY('+p.toFixed(4)+')';
-    }
-    ticking=false;
-  }
-
-  function requestTick(){
-    if(!ticking){ticking=true;requestAnimationFrame(onScroll)}
-  }
-  window.addEventListener('scroll',requestTick,{passive:true});
-  window.addEventListener('resize',requestTick);
-  onScroll();
-
-  /* ========== 5. 鼠标跟踪：作品聚光 + Hero 照片视差 ========== */
-  document.querySelectorAll('.pf-card').forEach(function(card){
-    card.addEventListener('mousemove',function(e){
-      var r=card.getBoundingClientRect();
-      card.style.setProperty('--mx',(e.clientX-r.left)+'px');
-      card.style.setProperty('--my',(e.clientY-r.top)+'px');
+  // ===== 平滑滚动 =====
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      const t=document.querySelector(this.getAttribute('href'));
+      if(t)t.scrollIntoView({behavior:'smooth'});
     });
   });
 
-  document.addEventListener('mousemove',function(e){
-    if(heroPhoto&&window.innerWidth>900){
-      var cx=(e.clientX/window.innerWidth-.5)*2;
-      var cy=(e.clientY/window.innerHeight-.5)*2;
-      heroPhoto.style.transform='translate('+(cx*12)+'px,'+(cy*8)+'px)';
+  // ===== 3D 轮播画廊 =====
+  const track=document.getElementById('showcaseTrack');
+  if(track){
+    const items=Array.from(track.querySelectorAll('.showcase-item'));
+    const dots=Array.from(document.querySelectorAll('.sc-dot'));
+    const prevBtn=document.getElementById('scPrev');
+    const nextBtn=document.getElementById('scNext');
+    const total=items.length;
+    let current=0;
+
+    function updateCarousel(){
+      items.forEach((item,i)=>{
+        let diff=i-current;
+        if(diff<-Math.floor(total/2))diff+=total;
+        if(diff>Math.floor(total/2))diff-=total;
+        item.className='showcase-item';
+        if(diff===0)item.classList.add('pos-center');
+        else if(diff===-1)item.classList.add('pos-left');
+        else if(diff===1)item.classList.add('pos-right');
+        else if(diff<=-2)item.classList.add('pos-far-left');
+        else if(diff>=2)item.classList.add('pos-far-right');
+      });
+      dots.forEach((d,i)=>{d.classList.toggle('active',i===current)});
     }
-  });
 
-  /* ========== 6. 磁吸按钮 ========== */
-  document.querySelectorAll('.mag-btn').forEach(function(btn){
-    btn.addEventListener('mousemove',function(e){
-      var r=btn.getBoundingClientRect();
-      var x=e.clientX-r.left-r.width/2;
-      var y=e.clientY-r.top-r.height/2;
-      btn.style.transform='translate('+(x*.2)+'px,'+(y*.25-4)+'px)';
+    function goNext(){current=(current+1)%total;updateCarousel()}
+    function goPrev(){current=(current-1+total)%total;updateCarousel()}
+    function goTo(idx){current=idx;updateCarousel()}
+
+    if(nextBtn)nextBtn.addEventListener('click',goNext);
+    if(prevBtn)prevBtn.addEventListener('click',goPrev);
+    dots.forEach(d=>{d.addEventListener('click',()=>goTo(parseInt(d.dataset.go)))});
+    items.forEach((item,i)=>{item.addEventListener('click',()=>{if(i!==current)goTo(i)})});
+
+    // 触摸滑动
+    let startX=0;
+    const showcase=document.getElementById('showcase');
+    if(showcase){
+      showcase.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});
+      showcase.addEventListener('touchend',e=>{
+        const diff=startX-e.changedTouches[0].clientX;
+        if(Math.abs(diff)>50)diff>0?goNext():goPrev();
+      },{passive:true});
+
+      // 鼠标拖拽
+      let isDragging=false,dragStart=0;
+      showcase.addEventListener('mousedown',e=>{isDragging=true;dragStart=e.clientX;showcase.style.cursor='grabbing'});
+      window.addEventListener('mouseup',e=>{
+        if(!isDragging)return;
+        isDragging=false;showcase.style.cursor='grab';
+        const diff=dragStart-e.clientX;
+        if(Math.abs(diff)>60)diff>0?goNext():goPrev();
+      });
+
+      // 自动播放（取消注释启用）
+      // setInterval(goNext, 5000);
+    }
+
+    // 键盘
+    window.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight')goNext();
+      if(e.key==='ArrowLeft')goPrev();
     });
-    btn.addEventListener('mouseleave',function(){
-      btn.style.transform='translate(0,-4px)';
-      setTimeout(function(){btn.style.transform=''},400);
-    });
-  });
 
-  /* ========== 7. Hero 字符触发 ========== */
-  document.querySelectorAll('.hero h1 .char').forEach(function(c){
-    c.style.animationPlayState='running';
-  });
-
+    updateCarousel();
+  }
 })();
 </script>
 
