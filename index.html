@@ -2,6 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>雷雨 · 技术美术 — Technical Artist</title>
 <meta name="description" content="技术美术 · 次世代3D建模师 | 7年经验 | ACAA全系列认证">
@@ -198,12 +203,12 @@ section{position:relative;z-index:2}
 /* ================================================================
    ★★★ 弧面轮播 · 无限循环 ★★★
    ================================================================ */
-.portfolio-section{padding:160px 48px;overflow:hidden}
+.portfolio-section{padding:160px 0;overflow:hidden}
+.portfolio-section .section{padding:0 48px}
 
 .sc-stage{
   position:relative;
-  width:100vw;
-  margin-left:calc(-48px - (100vw - min(1200px, 100vw - 96px)) / 2);
+  width:100%;
   height:70vh;
   max-height:660px;
   clip-path:url(#arcMask);
@@ -285,7 +290,7 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
 @media(max-width:1024px){.features-grid{grid-template-columns:1fr 1fr}.project-info-grid{grid-template-columns:1fr;gap:24px}.about-grid{grid-template-columns:1fr;gap:32px}}
 @media(max-width:900px){
   nav .nav-links{display:none}.menu-toggle{display:block}nav .nav-cta{display:none}
-  .section,.exp-section,.projects-section,.video-section,.skills-section,.certs-section,.portfolio-section,.about-section{padding:100px 24px}
+  .section,.exp-section,.projects-section,.video-section,.skills-section,.certs-section,.about-section{padding:100px 24px}
   .stats-section{padding:60px 24px}.cta-section{padding:120px 24px}.hero{padding:100px 24px 60px}
   .hero h1{font-size:clamp(40px,10vw,80px)}
   .features-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}
@@ -293,7 +298,9 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   .exp-date{text-align:left}.exp-node{left:2px}.exp-content{padding:24px 20px}
   .project-hero{aspect-ratio:16/9}.video-grid{grid-template-columns:1fr}.skill-cats{grid-template-columns:1fr}
   .certs-grid{grid-template-columns:1fr 1fr;gap:12px}
-  .sc-stage{margin-left:calc(-24px - (100vw - min(1200px, 100vw - 48px)) / 2);height:50vh}
+  .portfolio-section{padding:100px 0}
+  .portfolio-section .section{padding:0 24px}
+  .sc-stage{height:50vh}
   .sc-card{flex:0 0 72vw}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}[data-reveal]{opacity:1;transform:none}}
@@ -554,7 +561,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
 <!-- ================================================================
      ★★★ 作品展示 · 弧面轮播（无限循环）★★★
      ================================================================ -->
-<!-- SVG 弧形遮罩 -->
 <svg style="position:absolute;width:0;height:0">
   <defs>
     <clipPath id="arcMask" clipPathUnits="objectBoundingBox">
@@ -564,7 +570,7 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
 </svg>
 
 <section class="portfolio-section" id="works">
-  <div class="section" style="padding:0">
+  <div class="section" style="padding:0 48px">
     <div class="section-label" style="color:var(--blue)" data-reveal="fade">PORTFOLIO</div>
     <div class="section-title" data-reveal>作品展示</div>
     <div class="section-desc" data-reveal style="--d:.1s">精选三维作品 · 左右滑动浏览 · 无限循环</div>
@@ -572,7 +578,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
 
   <div class="sc-stage" id="scStage">
     <div class="sc-strip" id="scStrip">
-      <!-- 真实卡片（JS 自动复制首尾实现无限循环） -->
       <div class="sc-card" data-i="0">
         <img src="works/01.png" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a3a6e,#2d7dd2)';this.remove()">
         <div class="info"><div class="t">手绘道具模型 · 古融剑</div><div class="s">3D MAX / PS</div></div>
@@ -657,12 +662,10 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
       entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
     },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
     reveals.forEach(function(el){io.observe(el)});
-
     var tio=new IntersectionObserver(function(entries){
       entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')});
     },{threshold:.2});
     document.querySelectorAll('.exp-entry').forEach(function(el){tio.observe(el)});
-
     var sio=new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if(e.isIntersecting){
@@ -674,9 +677,7 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
         }
       });
     },{threshold:.15});
-    var sw=document.getElementById('skillsWrap');
-    if(sw)sio.observe(sw);
-
+    var sw=document.getElementById('skillsWrap');if(sw)sio.observe(sw);
     var cio=new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if(e.isIntersecting){
@@ -711,61 +712,34 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
     var stage=document.getElementById('scStage');
     var dotsEl=document.getElementById('scDots');
     var GAP=0, SPEED=750;
-
     if(!strip||!stage)return;
 
     var originals=Array.from(strip.querySelectorAll('.sc-card'));
     var total=originals.length;
 
-    // 前面复制全部
     for(var i=total-1;i>=0;i--){
-      var clone=originals[i].cloneNode(true);
-      strip.insertBefore(clone,strip.firstChild);
+      strip.insertBefore(originals[i].cloneNode(true),strip.firstChild);
     }
-    // 后面复制全部
-    originals.forEach(function(card){
-      strip.appendChild(card.cloneNode(true));
-    });
+    originals.forEach(function(card){strip.appendChild(card.cloneNode(true))});
 
     var allCards=Array.from(strip.querySelectorAll('.sc-card'));
-    var pos=total;
-    var busy=false;
+    var pos=total, busy=false;
 
     function cw(){return allCards[0].offsetWidth+GAP}
-
-    function setX(x,anim){
-      strip.classList.toggle('anim',!!anim);
-      strip.style.transform='translateX('+x+'px)';
-    }
-
-    function center(i){
-      return (stage.offsetWidth-cw())/2-i*cw();
-    }
-
+    function setX(x,anim){strip.classList.toggle('anim',!!anim);strip.style.transform='translateX('+x+'px)'}
+    function center(i){return (stage.offsetWidth-cw())/2-i*cw()}
     function render(anim){
       setX(center(pos),anim);
       var ri=((pos%total)+total)%total;
       var dots=document.querySelectorAll('.sc-dot');
-      for(var j=0;j<dots.length;j++){
-        dots[j].classList.toggle('on',j===ri);
-      }
+      for(var j=0;j<dots.length;j++)dots[j].classList.toggle('on',j===ri);
     }
-
     function jump(){
       if(pos<total){pos+=total;render(false)}
       else if(pos>=2*total){pos-=total;render(false)}
     }
-
-    function next(){
-      if(busy)return;busy=true;
-      pos++;render(true);
-      setTimeout(function(){jump();busy=false},SPEED);
-    }
-    function prev(){
-      if(busy)return;busy=true;
-      pos--;render(true);
-      setTimeout(function(){jump();busy=false},SPEED);
-    }
+    function next(){if(busy)return;busy=true;pos++;render(true);setTimeout(function(){jump();busy=false},SPEED)}
+    function prev(){if(busy)return;busy=true;pos--;render(true);setTimeout(function(){jump();busy=false},SPEED)}
     function goTo(ri){
       if(busy)return;busy=true;
       var cur=((pos%total)+total)%total;
@@ -778,7 +752,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
 
     document.getElementById('scNext').onclick=next;
     document.getElementById('scPrev').onclick=prev;
-
     for(var k=0;k<total;k++){
       (function(idx){
         var d=document.createElement('div');
@@ -787,35 +760,21 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
         dotsEl.appendChild(d);
       })(k);
     }
-
-    window.onkeydown=function(e){
+    window.addEventListener('keydown',function(e){
       if(e.key==='ArrowRight')next();
       if(e.key==='ArrowLeft')prev();
-    };
+    });
 
     var down=false,sx=0,base=0,moved=false;
     function onDown(x){down=true;moved=false;sx=x;base=center(pos);strip.classList.remove('anim')}
-    function onMove(x){
-      if(!down)return;
-      var dx=x-sx;
-      if(Math.abs(dx)>5)moved=true;
-      setX(base+dx,false);
-    }
+    function onMove(x){if(!down)return;var dx=x-sx;if(Math.abs(dx)>5)moved=true;setX(base+dx,false)}
     function onUp(x){
-      if(!down)return;
-      down=false;strip.classList.add('anim');
+      if(!down)return;down=false;strip.classList.add('anim');
       var dx=x-sx;
-      if(Math.abs(dx)>cw()*0.15){
-        pos+=(dx<0?1:-1);
-        render(true);
-        setTimeout(function(){jump();busy=false},SPEED);
-      }else{
-        render(true);
-      }
-      busy=true;
-      setTimeout(function(){busy=false},SPEED);
+      if(Math.abs(dx)>cw()*0.15){pos+=(dx<0?1:-1);render(true);setTimeout(function(){jump();busy=false},SPEED)}
+      else{render(true)}
+      busy=true;setTimeout(function(){busy=false},SPEED);
     }
-
     stage.addEventListener('mousedown',function(e){onDown(e.clientX)});
     window.addEventListener('mousemove',function(e){onMove(e.clientX)});
     window.addEventListener('mouseup',function(e){onUp(e.clientX)});
