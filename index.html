@@ -267,77 +267,81 @@ section{position:relative;z-index:2}
 .cert-card .c-org{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.32em;color:var(--text-3);text-transform:uppercase}
 
 /* ================================================================
-   ★★★ 3D 轮播画廊 · HarmonyOS 弧面 ★★★
+   ★★★ 3D 弧面轮播 · HarmonyOS 圆柱效果 ★★★
    ================================================================ */
 .portfolio-section{padding:160px 48px}
+
 .showcase{
   position:relative;
-  width:100%;
+  width:100vw;
+  margin-left:calc(-48px - (100vw - min(1200px, 100vw - 96px)) / 2);
   height:clamp(420px,65vh,720px);
   overflow:hidden;
-  perspective:1600px;
+  /* ★ 更强透视，制造圆柱深度 ★ */
+  perspective:900px;
+  perspective-origin:50% 50%;
   margin-top:60px;
-  /* ★ 弧面遮罩：上下边缘弯曲，模拟圆柱面 ★ */
-  -webkit-mask-image:
-    radial-gradient(ellipse 108% 112% at 50% 50%,
-      black 0%, black 72%,
-      rgba(0,0,0,.7) 82%,
-      rgba(0,0,0,.3) 92%,
-      transparent 100%);
-  mask-image:
-    radial-gradient(ellipse 108% 112% at 50% 50%,
-      black 0%, black 72%,
-      rgba(0,0,0,.7) 82%,
-      rgba(0,0,0,.3) 92%,
-      transparent 100%);
 }
-/* 额外弧形装饰层 */
-.showcase::before{
-  content:'';
+/* ★ 弧形边缘遮罩：上下弯曲 + 左右渐隐 ★ */
+.showcase .arc-mask{
   position:absolute;inset:0;z-index:15;pointer-events:none;
-  background:
-    linear-gradient(180deg,
-      rgba(0,0,0,.85) 0%,
-      rgba(0,0,0,.4) 4%,
-      transparent 10%,
-      transparent 90%,
-      rgba(0,0,0,.4) 96%,
-      rgba(0,0,0,.85) 100%);
 }
-.showcase::after{
-  content:'';
-  position:absolute;inset:0;z-index:15;pointer-events:none;
-  background:
-    linear-gradient(90deg,
-      rgba(0,0,0,.9) 0%,
-      rgba(0,0,0,.5) 3%,
-      transparent 12%,
-      transparent 88%,
-      rgba(0,0,0,.5) 97%,
-      rgba(0,0,0,.9) 100%);
+/* 上弧 */
+.showcase .arc-mask::before{
+  content:'';position:absolute;
+  top:-2px;left:-5%;right:-5%;
+  height:22%;
+  background:var(--bg);
+  border-radius:0 0 50% 50% / 0 0 100% 100%;
+}
+/* 下弧 */
+.showcase .arc-mask::after{
+  content:'';position:absolute;
+  bottom:-2px;left:-5%;right:-5%;
+  height:22%;
+  background:var(--bg);
+  border-radius:50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* 左右渐隐 */
+.showcase .side-fade-l,
+.showcase .side-fade-r{
+  position:absolute;top:0;bottom:0;
+  width:18%;z-index:14;pointer-events:none;
+}
+.showcase .side-fade-l{
+  left:0;
+  background:linear-gradient(90deg,var(--bg) 0%,rgba(0,0,0,.6) 40%,transparent 100%);
+}
+.showcase .side-fade-r{
+  right:0;
+  background:linear-gradient(270deg,var(--bg) 0%,rgba(0,0,0,.6) 40%,transparent 100%);
 }
 
 .showcase-track{
   position:relative;width:100%;height:100%;
   transform-style:preserve-3d;
 }
+
+/* ★ 每张卡片模拟圆柱面片 ★ */
 .showcase-item{
   position:absolute;
-  width:clamp(320px,52%,760px);
-  height:82%;top:9%;left:50%;
-  /* ★ 椭圆圆角：上下弯曲弧度 ★ */
-  border-radius:28px / 72px;
+  width:clamp(340px,56%,820px);
+  height:78%;
+  top:11%;
+  left:50%;
   overflow:hidden;
-  transition:all .9s cubic-bezier(.25,.1,0,1);
-  cursor:pointer;will-change:transform,opacity;
+  transition:all .85s cubic-bezier(.25,.1,0,1);
+  cursor:pointer;
+  will-change:transform,opacity,filter;
 }
 .showcase-item img{
   width:100%;height:100%;object-fit:cover;display:block;
 }
 .showcase-item .sc-overlay{
   position:absolute;bottom:0;left:0;right:0;
-  padding:32px 28px;
-  background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);
+  padding:36px 32px;
+  background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 75%);
   pointer-events:none;
 }
 .showcase-item .sc-overlay .sc-title{
@@ -350,59 +354,71 @@ section{position:relative;z-index:2}
   text-transform:uppercase;margin-top:4px;
 }
 
-/* ★ 位置状态：增加弧面弯曲 ★ */
+/* ★ 中心：正对 ★ */
 .showcase-item.pos-center{
   transform:translateX(-50%) translateZ(0) rotateY(0deg) scale(1);
   opacity:1;z-index:10;
-  border-radius:28px / 72px;
-}
-.showcase-item.pos-left{
-  transform:translateX(-112%) translateZ(-280px) rotateY(35deg) scale(.82);
-  opacity:.7;z-index:5;
-  /* ★ 侧边弧度更大 ★ */
-  border-radius:80px / 140px;
-}
-.showcase-item.pos-right{
-  transform:translateX(12%) translateZ(-280px) rotateY(-35deg) scale(.82);
-  opacity:.7;z-index:5;
-  border-radius:80px / 140px;
-}
-.showcase-item.pos-far-left{
-  transform:translateX(-160%) translateZ(-520px) rotateY(50deg) scale(.58);
-  opacity:0;z-index:1;
-  border-radius:120px / 180px;
-}
-.showcase-item.pos-far-right{
-  transform:translateX(60%) translateZ(-520px) rotateY(-50deg) scale(.58);
-  opacity:0;z-index:1;
-  border-radius:120px / 180px;
+  filter:brightness(1) saturate(1);
 }
 
-/* ★ 侧边弯曲装饰（模拟圆柱面边缘阴影） ★ */
+/* ★ 侧边：圆柱弧面效果 ★ */
+.showcase-item.pos-left{
+  transform:
+    translateX(calc(-50% - clamp(200px,28vw,420px)))
+    translateZ(-160px)
+    rotateY(52deg)
+    scale(.88);
+  opacity:.75;z-index:5;
+  filter:brightness(.65) saturate(.7) blur(.5px);
+}
+.showcase-item.pos-right{
+  transform:
+    translateX(calc(-50% + clamp(200px,28vw,420px)))
+    translateZ(-160px)
+    rotateY(-52deg)
+    scale(.88);
+  opacity:.75;z-index:5;
+  filter:brightness(.65) saturate(.7) blur(.5px);
+}
+
+/* ★ 远处：几乎不可见，制造深度 ★ */
+.showcase-item.pos-far-left{
+  transform:
+    translateX(calc(-50% - clamp(380px,52vw,780px)))
+    translateZ(-380px)
+    rotateY(68deg)
+    scale(.7);
+  opacity:0;z-index:1;
+}
+.showcase-item.pos-far-right{
+  transform:
+    translateX(calc(-50% + clamp(380px,52vw,780px)))
+    translateZ(-380px)
+    rotateY(-68deg)
+    scale(.7);
+  opacity:0;z-index:1;
+}
+
+/* ★ 侧边圆柱内阴影 ★ */
 .showcase-item.pos-left::after,
 .showcase-item.pos-right::after{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  z-index:2;
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:3;
 }
 .showcase-item.pos-left::after{
-  background:linear-gradient(90deg,
-    rgba(0,0,0,.4) 0%,
-    transparent 35%);
+  background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,transparent 55%);
 }
 .showcase-item.pos-right::after{
-  background:linear-gradient(270deg,
-    rgba(0,0,0,.4) 0%,
-    transparent 35%);
+  background:linear-gradient(270deg,rgba(0,0,0,.5) 0%,transparent 55%);
 }
 
 /* 导航按钮 */
 .showcase-nav{
-  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
   display:flex;align-items:center;gap:20px;z-index:20;
 }
 .sc-btn{
   width:52px;height:52px;border-radius:50%;
-  background:rgba(255,255,255,.1);
+  background:rgba(255,255,255,.12);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1px solid rgba(255,255,255,.2);
   color:#fff;font-size:20px;cursor:pointer;
@@ -412,15 +428,26 @@ section{position:relative;z-index:2}
 .sc-btn:hover{background:rgba(255,255,255,.22);transform:scale(1.1)}
 .sc-btn:active{transform:scale(.95)}
 .sc-dots{display:flex;gap:8px}
-.sc-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .4s cubic-bezier(.25,.1,0,1)}
+.sc-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,.2);
+  cursor:pointer;
+  transition:all .4s cubic-bezier(.25,.1,0,1);
+}
 .sc-dot.active{width:28px;border-radius:980px;background:var(--blue)}
 
 /* 响应式 */
 @media(max-width:900px){
   .showcase{height:clamp(320px,50vh,500px)}
-  .showcase-item{width:72%;height:88%;top:6%;border-radius:20px / 50px}
-  .showcase-item.pos-left{transform:translateX(-130%) translateZ(-240px) rotateY(28deg) scale(.78);border-radius:60px / 100px}
-  .showcase-item.pos-right{transform:translateX(30%) translateZ(-240px) rotateY(-28deg) scale(.78);border-radius:60px / 100px}
+  .showcase-item{
+    width:78%;height:82%;top:9%;
+  }
+  .showcase-item.pos-left{
+    transform:translateX(calc(-50% - 55vw)) translateZ(-120px) rotateY(45deg) scale(.82);
+  }
+  .showcase-item.pos-right{
+    transform:translateX(calc(-50% + 55vw)) translateZ(-120px) rotateY(-45deg) scale(.82);
+  }
   .showcase-item.pos-far-left,.showcase-item.pos-far-right{opacity:0}
   .sc-btn{width:42px;height:42px;font-size:16px}
 }
@@ -758,6 +785,11 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 
   <div class="showcase" id="showcase">
+    <!-- ★ 弧形遮罩 ★ -->
+    <div class="arc-mask"></div>
+    <div class="side-fade-l"></div>
+    <div class="side-fade-r"></div>
+    
     <div class="showcase-track" id="showcaseTrack">
       <div class="showcase-item pos-center" data-index="0">
         <img src="works/01.png" alt="古融剑">
