@@ -769,13 +769,13 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   (function(){
     'use strict';
 
-    /* ============ 作品数据 ============ */
+        /* ============ 作品数据 · 改成你的实际文件路径 ============ */
     var scenes = [
-      { name:'手绘道具模型 · 古融剑', sub:'3D MAX / PS',           src:'works/01.png', bg:'linear-gradient(135deg,#0a2342,#2d7dd2)' },
-      { name:'次世代模型 · 复古摩托', sub:'MAX / SP / 八猴',       src:'works/02.png', bg:'linear-gradient(135deg,#0d4d6e,#00b4d8)' },
-      { name:'次世代模型 · 战场火炮', sub:'MAX / SP / UE4',        src:'works/03.png', bg:'linear-gradient(135deg,#1a0d4e,#7c3aed)' },
+      { name:'手绘道具模型 · 古融剑', sub:'3D MAX / PS', src:'works/01.png', bg:'linear-gradient(135deg,#0a2342,#2d7dd2)' },
+      { name:'次世代模型 · 复古摩托', sub:'MAX / SP / 八猴', src:'works/02.png', bg:'linear-gradient(135deg,#0d4d6e,#00b4d8)' },
+      { name:'次世代模型 · 战场火炮', sub:'MAX / SP / UE4', src:'works/03.png', bg:'linear-gradient(135deg,#1a0d4e,#7c3aed)' },
       { name:'手绘古建模型 · 武道场', sub:'MAX / BodyPaint / Unity', src:'works/05.png', bg:'linear-gradient(135deg,#1a3a1a,#10b981)' },
-      { name:'次世代模型 · 骷髅战斧', sub:'ZBrush / SP',           src:'works/04.png', bg:'linear-gradient(135deg,#4a1a1a,#e11d48)' }
+      { name:'次世代模型 · 骷髅战斧', sub:'ZBrush / SP', src:'works/04.png', bg:'linear-gradient(135deg,#4a1a1a,#e11d48)' }
     ];
 
     var copies = 3;
@@ -813,12 +813,15 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
             slide.setAttribute('aria-label', scene.name);
             slide.style.background = scene.bg;
 
-            var img = document.createElement('img');
-            img.src = scene.src;
-            img.alt = scene.name;
-            img.loading = 'lazy';
-            img.draggable = false;
-            img.onerror = function(){ img.remove(); };
+            /* ★ 用 background-image 而不是 <img>，避免加载问题 ★ */
+            var img = document.createElement('div');
+            img.style.width = '100%';
+            img.style.height = '100%';
+            img.style.backgroundImage = 'url(' + scene.src + ')';
+            img.style.backgroundSize = 'cover';
+            img.style.backgroundPosition = 'center';
+            img.style.backgroundRepeat = 'no-repeat';
+
             slide.appendChild(img);
             fragment.appendChild(slide);
           });
