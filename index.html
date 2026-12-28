@@ -33,7 +33,6 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC','Inter','
 ::-webkit-scrollbar{width:0}
 button{font:inherit}
 
-/* ===== 导航 ===== */
 nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:0 48px;height:56px;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px)}
 .nav-inner{display:flex;align-items:center;width:100%;max-width:1200px;gap:40px}
 .nav-inner .logo{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:17px;color:var(--text);text-decoration:none;letter-spacing:.06em;flex-shrink:0}
@@ -44,7 +43,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:cen
 .nav-cta:hover{background:#1a85e8;transform:scale(1.04)}
 .menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
 
-/* ===== HERO ===== */
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:120px 5vw 80px}
 .hero-bg{position:absolute;inset:0;background:var(--bg)}
 .hero-bg .aurora{position:absolute;border-radius:50%;filter:blur(120px)}
@@ -77,7 +75,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:cen
 .scroll-hint .line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:50%;background:var(--blue);animation:scrollLine 2s ease-in-out infinite}
 @keyframes scrollLine{0%{top:-50%}100%{top:110%}}
 
-/* ===== 通用 ===== */
 section{position:relative;z-index:2}
 .section{max-width:1200px;margin:0 auto;padding:140px 48px}
 .section-label{font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin-bottom:16px}
@@ -87,7 +84,6 @@ section{position:relative;z-index:2}
 [data-reveal="left"]{transform:translateX(-60px)}[data-reveal="right"]{transform:translateX(60px)}
 [data-reveal="scale"]{transform:scale(.9)}[data-reveal].in{opacity:1;transform:none}
 
-/* ===== 数据条 ===== */
 .stats-section{padding:80px 48px;background:linear-gradient(180deg,var(--bg),var(--bg-2));border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
 .stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 .stat-item{text-align:center;padding:20px}
@@ -98,7 +94,6 @@ section{position:relative;z-index:2}
 .stat-item .num .sfx{font-size:.55em;vertical-align:super}
 .stat-item .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.28em;color:var(--text-3);text-transform:uppercase;margin-top:10px}
 
-/* ===== 核心能力 ===== */
 .features-section{padding:160px 48px}
 .features-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
 .feature-item{padding:48px 36px;background:var(--glass);border:1px solid var(--glass-border);border-radius:28px;transition:all .5s var(--ease)}
@@ -110,7 +105,6 @@ section{position:relative;z-index:2}
 .feature-item h3{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:24px;letter-spacing:.04em;margin-bottom:12px}
 .feature-item p{font-size:15px;font-weight:300;color:var(--text-2);line-height:1.9}
 
-/* ===== 工作经历 ===== */
 .exp-section{padding:160px 48px;background:var(--bg-2)}
 .exp-timeline{max-width:900px;margin:60px auto 0;position:relative}
 .exp-timeline::before{content:'';position:absolute;left:120px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,rgba(41,151,255,.3),rgba(100,210,255,.1),transparent)}
@@ -129,7 +123,6 @@ section{position:relative;z-index:2}
 .exp-content ul li::before{content:'';position:absolute;left:0;top:13px;width:12px;height:2px;background:var(--blue);border-radius:2px;transition:width .3s var(--ease)}
 .exp-content ul li:hover::before{width:20px}
 
-/* ===== 项目 ===== */
 .projects-section{padding:160px 48px}
 .project-block{max-width:1200px;margin:0 auto 120px}
 .project-block:last-child{margin-bottom:0}
@@ -151,7 +144,6 @@ section{position:relative;z-index:2}
 .project-detail ul li{position:relative;padding-left:24px;margin-bottom:12px;font-size:16px;font-weight:300;color:var(--text-2);line-height:1.9}
 .project-detail ul li::before{content:'';position:absolute;left:0;top:14px;width:12px;height:2px;background:var(--grad-1);border-radius:2px}
 
-/* ===== 视频 ===== */
 .video-section{padding:160px 48px;background:var(--bg-2)}
 .video-main{max-width:1000px;margin:60px auto 0;border-radius:28px;overflow:hidden;border:1px solid var(--glass-border);background:var(--glass)}
 .video-frame{position:relative;padding-top:56.25%;overflow:hidden}
@@ -164,7 +156,6 @@ section{position:relative;z-index:2}
 .video-item .video-caption{padding:20px 28px}
 .video-item .video-caption h3{font-size:20px}
 
-/* ===== 技能 ===== */
 .skills-section{padding:160px 48px}
 .skills-wrap{max-width:1000px;margin:60px auto 0}
 .skill-cats{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -182,7 +173,6 @@ section{position:relative;z-index:2}
 .tools-tags .tag b{color:var(--blue);margin-right:6px}
 .tools-tags .tag:hover{border-color:rgba(41,151,255,.3);background:rgba(41,151,255,.08);color:var(--text);transform:translateY(-3px)}
 
-/* ===== 证书 ===== */
 .certs-section{padding:160px 48px;background:var(--bg-2)}
 .certs-grid{max-width:1100px;margin:60px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .cert-card{padding:28px 24px;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;transition:all .4s var(--ease)}
@@ -191,36 +181,14 @@ section{position:relative;z-index:2}
 .cert-card .c-name{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:18px;letter-spacing:.04em;margin:8px 0 4px}
 .cert-card .c-org{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.32em;color:var(--text-3);text-transform:uppercase}
 
-/* ================================================================
-   ★★★ 作品展示 · HarmonyOS 环绕轮播 ★★★
-   ================================================================ */
+/* ===== ★ HarmonyOS 环绕轮播 ★ ===== */
 .portfolio-section{padding:160px 0 80px;overflow:hidden}
 .portfolio-section .section{padding:0 48px}
-
-.ring-stage{
-  position:relative;
-  width:100%;
-  margin-top:clamp(38px,3.3333vw,64px);
-  padding-bottom:5vw;
-}
-.ring{
-  position:relative;z-index:2;
-  display:flex;justify-content:center;
-  width:85vw;height:35.4167vw;
-  margin:0 auto;
-  perspective:60vw;
-  transform-style:preserve-3d;
-  outline:none;cursor:grab;
-  touch-action:pan-y;user-select:none;
-}
+.ring-stage{position:relative;width:100%;margin-top:clamp(38px,3.3333vw,64px);padding-bottom:5vw}
+.ring{position:relative;z-index:2;display:flex;justify-content:center;width:85vw;height:35.4167vw;margin:0 auto;perspective:60vw;transform-style:preserve-3d;outline:none;cursor:grab;touch-action:pan-y;user-select:none}
 .ring.is-dragging{cursor:grabbing}
 .ring:focus-visible .panel-center{outline:1px solid rgba(255,255,255,.45);outline-offset:5px}
-
-.scene-panel{
-  position:relative;z-index:2;
-  flex-shrink:0;width:67.5vw;height:100%;
-  overflow:hidden;transform-style:preserve-3d;
-}
+.scene-panel{position:relative;z-index:2;flex-shrink:0;width:67.5vw;height:100%;overflow:hidden;transform-style:preserve-3d}
 .panel-left{transform:rotateY(87deg) translateZ(13px);transform-origin:right center}
 .panel-center{z-index:3;width:85vw;overflow:hidden}
 .panel-right{transform:rotateY(-87deg) translateZ(13px);transform-origin:left center}
@@ -228,92 +196,28 @@ section{position:relative;z-index:2}
 .panel-center .panel-viewport{margin:0 auto;overflow:visible}
 .panel-left .panel-viewport{margin-left:6.770833vw}
 .panel-right .panel-viewport{margin-left:-6.770833vw}
-
-.scene-track{
-  display:flex;gap:1.25vw;
-  width:100%;height:100%;
-  transform:translate3d(0,0,0);
-  transition:transform .8s ease;
-  will-change:transform;
-}
-.ring.is-dragging .scene-track,
-.scene-track.no-transition{transition:none}
-.scene-slide{
-  flex:0 0 100%;min-width:0;height:100%;
-  overflow:hidden;
-}
-.scene-slide img{
-  display:block;width:100%;height:100%;
-  object-fit:cover;pointer-events:none;
-}
-
-.arc-mask{
-  position:absolute;z-index:3;
-  left:50%;width:114.58333vw;height:35.5729166vw;
-  transform:translateX(-50%);
-  border-radius:17.8125vw;
-  background:var(--bg);
-  pointer-events:none;
-}
+.scene-track{display:flex;gap:1.25vw;width:100%;height:100%;transform:translate3d(0,0,0);transition:transform .8s ease;will-change:transform}
+.ring.is-dragging .scene-track,.scene-track.no-transition{transition:none}
+.scene-slide{flex:0 0 100%;min-width:0;height:100%;overflow:hidden;position:relative}
+.scene-slide img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.arc-mask{position:absolute;z-index:3;left:50%;width:114.58333vw;height:35.5729166vw;transform:translateX(-50%);border-radius:17.8125vw;background:var(--bg);pointer-events:none}
 .arc-mask-top{bottom:99.5%}
 .arc-mask-bottom{top:87.2%}
-
-.ring-stage::before,.ring-stage::after{
-  content:"";position:absolute;z-index:5;
-  bottom:0;width:15vw;height:120%;
-  opacity:.5;pointer-events:none;
-}
+.ring-stage::before,.ring-stage::after{content:"";position:absolute;z-index:5;bottom:0;width:15vw;height:120%;opacity:.5;pointer-events:none}
 .ring-stage::before{left:0;background:linear-gradient(to right,var(--bg) 0%,transparent 70%)}
 .ring-stage::after{right:0;background:linear-gradient(to left,var(--bg) 0%,transparent 70%)}
-
-.arrow-nav{
-  position:relative;z-index:4;
-  display:flex;justify-content:center;
-  gap:clamp(18px,1.25vw,26px);
-  height:clamp(38px,2.5vw,50px);
-  margin-top:clamp(30px,2.5vw,48px);
-}
-.arrow-button{
-  position:relative;display:grid;place-items:center;
-  width:clamp(38px,2.5vw,50px);height:clamp(38px,2.5vw,50px);
-  padding:0;
-  border:1px solid rgba(255,255,255,.09);
-  border-radius:50%;
-  color:rgba(255,255,255,.82);
-  background:linear-gradient(145deg,rgba(60,60,65,.74),rgba(25,25,29,.76));
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.13),inset 0 -1px 2px rgba(0,0,0,.5),0 5px 18px rgba(0,0,0,.24);
-  backdrop-filter:blur(14px);
-  cursor:pointer;
-  transition:transform .25s ease,background .25s ease,opacity .25s ease;
-}
-.arrow-button::before{
-  content:"";position:absolute;inset:-5px;z-index:-1;
-  border-radius:inherit;
-  background:radial-gradient(circle,rgba(255,255,255,.2),transparent 68%);
-  opacity:0;filter:blur(7px);transition:opacity .25s ease;
-}
+.arrow-nav{position:relative;z-index:4;display:flex;justify-content:center;gap:clamp(18px,1.25vw,26px);height:clamp(38px,2.5vw,50px);margin-top:clamp(30px,2.5vw,48px)}
+.arrow-button{position:relative;display:grid;place-items:center;width:clamp(38px,2.5vw,50px);height:clamp(38px,2.5vw,50px);padding:0;border:1px solid rgba(255,255,255,.09);border-radius:50%;color:rgba(255,255,255,.82);background:linear-gradient(145deg,rgba(60,60,65,.74),rgba(25,25,29,.76));box-shadow:inset 0 1px 1px rgba(255,255,255,.13),inset 0 -1px 2px rgba(0,0,0,.5),0 5px 18px rgba(0,0,0,.24);backdrop-filter:blur(14px);cursor:pointer;transition:transform .25s ease,background .25s ease,opacity .25s ease}
+.arrow-button::before{content:"";position:absolute;inset:-5px;z-index:-1;border-radius:inherit;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 68%);opacity:0;filter:blur(7px);transition:opacity .25s ease}
 .arrow-button:hover{transform:scale(1.07);background:linear-gradient(145deg,rgba(82,82,89,.82),rgba(34,34,39,.82))}
 .arrow-button:hover::before{opacity:1}
 .arrow-button:active{transform:scale(.95)}
 .arrow-button:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:4px}
 .arrow-button:disabled{opacity:.38;cursor:default;transform:none}
 .arrow-button svg{width:45%;height:45%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.scene-label{text-align:center;margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;color:var(--text-3);text-transform:uppercase}
+.scene-label .title{font-family:'Noto Sans SC',sans-serif;font-size:clamp(16px,1.8vw,22px);font-weight:700;letter-spacing:.06em;color:var(--text);margin-bottom:4px}
 
-.scene-label{
-  text-align:center;
-  margin-top:20px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:12px;letter-spacing:.22em;
-  color:var(--text-3);text-transform:uppercase;
-}
-.scene-label .title{
-  font-family:'Noto Sans SC',sans-serif;
-  font-size:clamp(16px,1.8vw,22px);
-  font-weight:700;letter-spacing:.06em;
-  color:var(--text);margin-bottom:4px;
-}
-
-/* ===== 关于 ===== */
 .about-section{padding:160px 48px;background:var(--bg-2)}
 .about-grid{max-width:1100px;margin:60px auto 0;display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
 .about-quote{padding:48px;background:var(--glass);border:1px solid var(--glass-border);border-radius:28px}
@@ -325,7 +229,6 @@ section{position:relative;z-index:2}
 .about-row .k{flex:0 0 100px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--blue);text-transform:uppercase}
 .about-row .v{font-size:15px;font-weight:300;color:var(--text-2)}
 
-/* ===== CTA ===== */
 .cta-section{padding:200px 48px;text-align:center;position:relative;overflow:hidden}
 .cta-section .bg-glow{position:absolute;width:800px;height:600px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(41,151,255,.12),transparent 65%);filter:blur(80px);pointer-events:none}
 .cta-section .tiny{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.42em;color:var(--blue);text-transform:uppercase}
@@ -338,7 +241,6 @@ section{position:relative;z-index:2}
 .cta-qr img{width:100%;height:100%;object-fit:contain;padding:12px}
 footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255,.06);font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.08em;color:var(--text-4)}
 
-/* ===== 响应式 ===== */
 @media(max-width:1024px){.features-grid{grid-template-columns:1fr 1fr}.project-info-grid{grid-template-columns:1fr;gap:24px}.about-grid{grid-template-columns:1fr;gap:32px}}
 @media(max-width:900px){
   nav .nav-links{display:none}.menu-toggle{display:block}nav .nav-cta{display:none}
@@ -350,8 +252,7 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   .exp-date{text-align:left}.exp-node{left:2px}.exp-content{padding:24px 20px}
   .project-hero{aspect-ratio:16/9}.video-grid{grid-template-columns:1fr}.skill-cats{grid-template-columns:1fr}
   .certs-grid{grid-template-columns:1fr 1fr;gap:12px}
-  .portfolio-section{padding:100px 0 60px}
-  .portfolio-section .section{padding:0 24px}
+  .portfolio-section{padding:100px 0 60px}.portfolio-section .section{padding:0 24px}
 }
 @media(max-width:600px){
   .ring{width:100%;height:52.4691358vw;perspective:none}
@@ -360,40 +261,28 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   .panel-center .panel-viewport{width:100%;margin:0;overflow:hidden}
   .scene-track{gap:0}
   .arc-mask{width:148.888889vw;height:23.333333vw;border-radius:50%}
-  .arc-mask-top{bottom:96.6%}
-  .arc-mask-bottom{top:73.8%}
+  .arc-mask-top{bottom:96.6%}.arc-mask-bottom{top:73.8%}
   .ring-stage::before,.ring-stage::after{display:none}
 }
-@media(prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
-  [data-reveal]{opacity:1;transform:none}
-  .scene-track,.arrow-button,.arrow-button::before{transition-duration:.01ms !important}
-}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}[data-reveal]{opacity:1;transform:none}.scene-track,.arrow-button,.arrow-button::before{transition-duration:.01ms !important}}
 @media print{nav,.hero-bg,.scroll-hint{display:none}body{background:#fff;color:#000}[data-reveal]{opacity:1;transform:none}}
 </style>
 </head>
 
 <body>
 
-<!-- ============================== 导航 ============================== -->
 <nav>
   <div class="nav-inner">
     <a class="logo" href="#hero">雷雨 · Portfolio</a>
     <div class="nav-links">
-      <a href="#features">能力</a>
-      <a href="#experience">经历</a>
-      <a href="#projects">项目</a>
-      <a href="#videos">视频</a>
-      <a href="#skills">技能</a>
-      <a href="#works">作品</a>
-      <a href="#about">关于</a>
+      <a href="#features">能力</a><a href="#experience">经历</a><a href="#projects">项目</a>
+      <a href="#videos">视频</a><a href="#skills">技能</a><a href="#works">作品</a><a href="#about">关于</a>
     </div>
     <a href="#contact" class="nav-cta">联系我</a>
     <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('mobile-show')">☰</button>
   </div>
 </nav>
 
-<!-- ============================== HERO ============================== -->
 <header class="hero" id="hero">
   <div class="hero-bg">
     <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
@@ -413,7 +302,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   <div class="scroll-hint"><div class="txt">Scroll</div><div class="line"></div></div>
 </header>
 
-<!-- ============================== 数据条 ============================== -->
 <div class="stats-section">
   <div class="stats-grid">
     <div class="stat-item" data-reveal><div class="num c1"><span class="counter" data-target="7">0</span><span class="sfx">+</span></div><div class="lbl">Years Experience</div></div>
@@ -423,7 +311,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 </div>
 
-<!-- ============================== 核心能力 ============================== -->
 <section class="features-section" id="features">
   <div class="section" style="padding:0">
     <div class="section-label" style="color:var(--blue)" data-reveal="fade">CORE STRENGTHS</div>
@@ -437,7 +324,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 </section>
 
-<!-- ============================== 工作经历 ============================== -->
 <section class="exp-section" id="experience">
   <div class="section" style="padding:0">
     <div class="section-label" style="color:var(--blue)" data-reveal="fade">EXPERIENCE</div>
@@ -474,7 +360,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 </section>
 
-<!-- ============================== 项目经历 ============================== -->
 <section class="projects-section" id="projects">
   <div class="section" style="padding:0">
     <div class="section-label" style="color:var(--blue)" data-reveal="fade">PROJECTS</div>
@@ -532,7 +417,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 </section>
 
-<!-- ============================== 视频展示 ============================== -->
 <section class="video-section" id="videos">
   <div class="section" style="padding:0">
     <div class="section-label" style="color:var(--blue)" data-reveal="fade">SHOWREEL</div>
@@ -557,7 +441,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 </section>
 
-<!-- ============================== 技能 ============================== -->
 <section class="skills-section" id="skills">
   <div class="section" style="padding:0">
     <div class="section-label" style="color:var(--blue)" data-reveal="fade">EXPERTISE</div>
@@ -603,7 +486,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 </section>
 
-<!-- ============================== 证书 ============================== -->
 <section class="certs-section" id="certs">
   <div class="section" style="padding:0">
     <div class="section-label" style="color:var(--blue)" data-reveal="fade">CERTIFICATIONS</div>
@@ -623,9 +505,7 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 </section>
 
-<!-- ================================================================
-     ★★★ 作品展示 · HarmonyOS 环绕轮播 ★★★
-     ================================================================ -->
+<!-- ============================== 作品 · HarmonyOS 环绕轮播 ============================== -->
 <section class="portfolio-section" id="works">
   <div class="section" style="padding:0 48px">
     <div class="section-label" style="color:var(--blue)" data-reveal="fade">PORTFOLIO</div>
@@ -649,7 +529,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
       </div>
     </div>
 
-    <!-- 作品标题 -->
     <div class="scene-label" id="sceneLabel">
       <div class="title" id="sceneTitle">手绘道具模型 · 古融剑</div>
       <div id="sceneSub">3D MAX / PS</div>
@@ -666,7 +545,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 </section>
 
-<!-- ============================== 关于 ============================== -->
 <section class="about-section" id="about">
   <div class="section" style="padding:0">
     <div class="section-label" style="color:var(--blue)" data-reveal="fade">ABOUT</div>
@@ -689,7 +567,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   </div>
 </section>
 
-<!-- ============================== CTA ============================== -->
 <section class="cta-section" id="contact">
   <div class="bg-glow"></div>
   <div class="tiny" data-reveal="fade">Thank you for your time</div>
@@ -708,8 +585,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   © 2026 雷雨 · Technical Artist. All rights reserved. &nbsp;&nbsp;|&nbsp;&nbsp; leiyu2022.github.io/resume
 </footer>
 
-
-<!-- ============================== 脚本 ============================== -->
 <script>
 (function(){
   'use strict';
@@ -769,7 +644,7 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
   (function(){
     'use strict';
 
-        /* ============ 作品数据 · 改成你的实际文件路径 ============ */
+    /* ============ 作品数据 ============ */
     var scenes = [
       { name:'手绘道具模型 · 古融剑', sub:'3D MAX / PS', src:'works/01.png', bg:'linear-gradient(135deg,#0a2342,#2d7dd2)' },
       { name:'次世代模型 · 复古摩托', sub:'MAX / SP / 八猴', src:'works/02.png', bg:'linear-gradient(135deg,#0d4d6e,#00b4d8)' },
@@ -801,7 +676,7 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
     var drag = null;
     var wheelLocked = false;
 
-    /* 构建图片轨道 */
+    /* ★ 构建图片轨道（修复：去掉 onerror 删图和 lazy 加载）★ */
     function buildTracks() {
       panels.forEach(function(panel){
         var fragment = document.createDocumentFragment();
@@ -813,15 +688,10 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
             slide.setAttribute('aria-label', scene.name);
             slide.style.background = scene.bg;
 
-            /* ★ 用 background-image 而不是 <img>，避免加载问题 ★ */
-            var img = document.createElement('div');
-            img.style.width = '100%';
-            img.style.height = '100%';
-            img.style.backgroundImage = 'url(' + scene.src + ')';
-            img.style.backgroundSize = 'cover';
-            img.style.backgroundPosition = 'center';
-            img.style.backgroundRepeat = 'no-repeat';
-
+            var img = document.createElement('img');
+            img.src = scene.src;
+            img.alt = scene.name;
+            img.draggable = false;
             slide.appendChild(img);
             fragment.appendChild(slide);
           });
@@ -830,7 +700,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
       });
     }
 
-    /* 定位 & 渲染 */
     function gapSize(panel) {
       return parseFloat(getComputedStyle(panel.track).columnGap) || 0;
     }
@@ -897,26 +766,22 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
       ring.classList.remove('is-dragging');
       ring.setAttribute('aria-busy', 'true');
       setButtonsDisabled(true);
-
       positions.left += direction;
       positions.center += direction;
       positions.right += direction;
       applyTransforms();
-
       switchTimer = setTimeout(finishSwitch, reducedMotion.matches ? 20 : duration);
     }
 
     previousButton.addEventListener('click', function(){ switchScene(-1); });
     nextButton.addEventListener('click', function(){ switchScene(1); });
 
-    /* 键盘 */
     ring.addEventListener('keydown', function(event){
       if(event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
       switchScene(event.key === 'ArrowRight' ? 1 : -1);
     });
 
-    /* 拖拽 */
     ring.addEventListener('pointerdown', function(event){
       if(!event.isPrimary || event.button !== 0 || switching) return;
       drag = { id:event.pointerId, startX:event.clientX, startY:event.clientY, x:0, active:false };
@@ -943,7 +808,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
       if(ring.hasPointerCapture(event.pointerId)) ring.releasePointerCapture(event.pointerId);
       drag = null;
       ring.classList.remove('is-dragging');
-
       if(!cancelled && active && Math.abs(x) > 56){
         switchScene(x < 0 ? 1 : -1);
       } else {
@@ -954,7 +818,6 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
     ring.addEventListener('pointerup', function(e){ endDrag(e); });
     ring.addEventListener('pointercancel', function(e){ endDrag(e, true); });
 
-    /* 滚轮 */
     ring.addEventListener('wheel', function(event){
       if(wheelLocked || Math.abs(event.deltaX) < 35 || Math.abs(event.deltaX) < Math.abs(event.deltaY)) return;
       event.preventDefault();
@@ -963,14 +826,12 @@ footer{padding:32px 48px;text-align:center;border-top:1px solid rgba(255,255,255
       setTimeout(function(){ wheelLocked = false; }, 850);
     }, { passive:false });
 
-    /* 尺寸变化 */
     var resizeFrame = null;
     window.addEventListener('resize', function(){
       cancelAnimationFrame(resizeFrame);
       resizeFrame = requestAnimationFrame(renderWithoutTransition);
     });
 
-    /* 初始化 */
     buildTracks();
     renderWithoutTransition();
     updateLabel();
